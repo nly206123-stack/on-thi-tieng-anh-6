@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Tiếng Anh 6 - Cuối Học Kì I (2026–2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f8fb;
+      color: #1e293b;
+    }
+    /* Hiệu ứng lật thẻ Flashcard 3D */
+    .perspective { perspective: 1000px; }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+    .flip-card-back { transform: rotateY(180deg); }
+
+    /* Thanh cuộn mượt mà */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Giao diện sinh động dành cho học sinh lớp 6 */
+    body { background: radial-gradient(circle at 8% 8%, #e0f2fe 0, transparent 26%), radial-gradient(circle at 92% 18%, #fce7f3 0, transparent 24%), #f7f9ff; }
+    .nav-item { border: 1px solid transparent; }
+    .nav-item:hover { transform: translateX(3px); }
+    .fade-in { animation: fadeIn .32s ease-out both; }
+    @keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+    @keyframes glow { 0%,100%{box-shadow:0 8px 24px rgba(59,130,246,.12)} 50%{box-shadow:0 12px 32px rgba(99,102,241,.22)} }
+    .flip-card { animation: glow 3s ease-in-out infinite; }
+    .fun-card { border-radius: 1.35rem; border:1px solid #e2e8f0; background:#fff; box-shadow:0 8px 24px rgba(15,23,42,.045); transition:transform .2s,box-shadow .2s; }
+    .fun-card:hover { transform:translateY(-3px); box-shadow:0 14px 30px rgba(15,23,42,.09); }
+    .unit-chip { border-radius:999px; padding:.45rem .8rem; font-size:.75rem; font-weight:800; }
+    button { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible { outline:3px solid #fbbf24; outline-offset:2px; }
+
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 right-4 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2 transition-all">
+    <span id="toastIcon">✨</span>
+    <span id="toastMsg">Thông báo</span>
+  </div>
+
+  <!-- Confirmation Modal (Thay thế alert/confirm) -->
+  <div id="modalOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl fade-in">
+      <h3 id="modalTitle" class="text-lg font-bold text-slate-800 mb-2">Xác nhận</h3>
+      <p id="modalBody" class="text-slate-600 text-sm leading-relaxed mb-6">Bạn có chắc chắn muốn thực hiện thao tác này?</p>
+      <div class="flex justify-end gap-3">
+        <button id="modalCancel" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">Hủy</button>
+        <button id="modalConfirm" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Header -->
+  <header class="md:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-40">
+    <div class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-lg">E6</div>
+      <div>
+        <div class="font-bold text-slate-800 text-sm leading-tight">Tiếng Anh 6 - HK1</div>
+        <div class="text-[11px] text-slate-500">Ôn thi 2026–2027</div>
+      </div>
+    </div>
+    <button id="mobileMenuBtn" class="p-2 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm">☰ Menu</button>
+  </header>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="hidden md:flex flex-col w-full md:w-72 bg-white border-r border-slate-200 p-4 md:sticky md:top-0 md:h-screen shrink-0 z-30">
+    <div class="hidden md:flex items-center gap-3 px-2 py-3 mb-4">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-500 text-white flex items-center justify-center font-extrabold text-xl shadow-md">E6</div>
+      <div>
+        <h1 class="font-extrabold text-slate-800 text-base leading-tight">Ôn Thi Anh 6</h1>
+        <p class="text-xs text-slate-500 font-medium">Cuối Học Kì I • 2026–2027</p>
+      </div>
+    </div>
+
+    <!-- Quick XP Bar -->
+    <div class="bg-blue-50 border border-blue-100 rounded-2xl p-3 mb-4">
+      <div class="flex justify-between items-center text-xs font-semibold text-blue-900 mb-1.5">
+        <span>⭐ Điểm XP: <span id="sideXp">0</span></span>
+        <span>🔥 <span id="sideStreak">1</span> ngày</span>
+      </div>
+      <div class="w-full h-2 bg-blue-200/70 rounded-full overflow-hidden">
+        <div id="sideProgressBar" class="h-full bg-blue-600 rounded-full transition-all" style="width: 5%"></div>
+      </div>
+      <div class="text-[11px] text-blue-700 mt-1.5">Tiến độ chung: <span id="sideProgressPct">0%</span></div>
+    </div>
+
+    <nav class="flex-1 space-y-1.5 overflow-y-auto pr-1" id="mainNav">
+      <button data-tab="home" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+        <span class="text-lg">🏠</span> 1. Trang chủ & Tiến độ
+      </button>
+      <button data-tab="vocab" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+        <span class="text-lg">📚</span> 2. Học từ vựng (Unit 1–6)
+      </button>
+      <button data-tab="grammar" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+        <span class="text-lg">🧩</span> 3. Học ngữ pháp
+      </button>
+      <button data-tab="pronun" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+        <span class="text-lg">🗣️</span> 4. Phát âm & Giao tiếp
+      </button>
+      <button data-tab="practice" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+        <span class="text-lg">✍️</span> 5. Luyện các dạng bài tập
+      </button>
+      <button data-tab="exam" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+        <span class="text-lg">📝</span> 6. Thi thử cuối học kì I
+      </button>
+      <button data-tab="notebook" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+        <span class="text-lg">📒</span> 7. Sổ tay & Ôn câu sai
+        <span id="wrongBadge" class="ml-auto hidden bg-rose-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+      </button>
+      <button data-tab="timer" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition text-left">
+        <span class="text-lg">⏰</span> 8. Đồng hồ học tập
+      </button>
+    </nav>
+
+    <div class="pt-3 mt-3 border-t border-slate-200 text-center">
+      <p class="text-[11px] text-slate-500">Học chậm • Hiểu sâu • Tự tin thi tốt</p>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 p-4 md:p-8 max-w-6xl mx-auto w-full pb-16">
+    <div id="appContent" class="fade-in"></div>
+  </main>
+
+  <script>
+    /* =====================================================================
+       DỮ LIỆU ĐỀ CƯƠNG ÔN TẬP CUỐI HỌC KÌ I - TIẾNG ANH 6 (2026-2027)
+       ===================================================================== */
+
+    const VOCAB_UNITS = [
+      {
+        unit: 1, title: "Unit 1: My New School", desc: "Đồ dùng học tập, môn học và hoạt động ở trường",
+        words: [
+          { id: "u1_1", en: "calculator", ipa: "/ˈkælkjuleɪtə(r)/", type: "n", vi: "máy tính bỏ túi", exEn: "I bring my calculator for Maths class.", exVi: "Tớ mang máy tính cho tiết Toán." },
+          { id: "u1_2", en: "compass", ipa: "/ˈkʌmpəs/", type: "n", vi: "com-pa (hoặc la bàn)", exEn: "Draw a circle with a compass.", exVi: "Hãy vẽ một hình tròn bằng com-pa." },
+          { id: "u1_3", en: "pencil sharpener", ipa: "/ˈpensl ʃɑːpnə(r)/", type: "n", vi: "gọt bút chì", exEn: "Can I borrow your pencil sharpener?", exVi: "Tớ mượn cái gọt bút chì của bạn nhé?" },
+          { id: "u1_4", en: "rubber", ipa: "/ˈrʌbə(r)/", type: "n", vi: "cục tẩy", exEn: "I use a rubber to erase mistakes.", exVi: "Tớ dùng tẩy để xóa lỗi sai." },
+          { id: "u1_5", en: "school bag", ipa: "/ˈskuːl bæɡ/", type: "n", vi: "cặp sách", exEn: "My school bag is blue.", exVi: "Cặp sách của tớ màu xanh dương." },
+          { id: "u1_6", en: "uniform", ipa: "/ˈjuːnɪfɔːm/", type: "n", vi: "đồng phục", exEn: "We wear a uniform every Monday.", exVi: "Chúng tớ mặc đồng phục vào mỗi thứ Hai." },
+          { id: "u1_7", en: "subject", ipa: "/ˈsʌbdʒɪkt/", type: "n", vi: "môn học", exEn: "English is my favourite subject.", exVi: "Tiếng Anh là môn học yêu thích của tớ." },
+          { id: "u1_8", en: "science", ipa: "/ˈsaɪəns/", type: "n", vi: "khoa học", exEn: "We study plants in science class.", exVi: "Chúng tớ học về cây cối trong tiết khoa học." },
+          { id: "u1_9", en: "history", ipa: "/ˈhɪstri/", type: "n", vi: "lịch sử", exEn: "History tells us about the past.", exVi: "Lịch sử kể cho ta về quá khứ." },
+          { id: "u1_10", en: "geography", ipa: "/dʒiˈɒɡrəfi/", type: "n", vi: "địa lí", exEn: "We look at maps in geography.", exVi: "Chúng tớ xem bản đồ trong tiết địa lí." },
+          { id: "u1_11", en: "physics", ipa: "/ˈfɪzɪks/", type: "n", vi: "vật lí", exEn: "Physics is an interesting subject.", exVi: "Vật lí là một môn học thú vị." },
+          { id: "u1_12", en: "do homework", ipa: "/duː ˈhəʊmwɜːk/", type: "v phrase", vi: "làm bài tập về nhà", exEn: "I always do homework after dinner.", exVi: "Tớ luôn làm bài tập về nhà sau bữa tối." },
+          { id: "u1_13", en: "have lessons", ipa: "/hæv ˈlesnz/", type: "v phrase", vi: "có tiết học", exEn: "We have lessons from 7:30 to 11:30.", exVi: "Chúng tớ có tiết học từ 7:30 đến 11:30." },
+          { id: "u1_14", en: "study", ipa: "/ˈstʌdi/", type: "v", vi: "học tập", exEn: "They study English at school.", exVi: "Họ học tiếng Anh ở trường." },
+          { id: "u1_15", en: "share", ipa: "/ʃeə(r)/", type: "v", vi: "chia sẻ", exEn: "I share books with my friend.", exVi: "Tớ chia sẻ sách với bạn của mình." },
+          { id: "u1_16", en: "help", ipa: "/help/", type: "v", vi: "giúp đỡ", exEn: "My teacher helps me understand.", exVi: "Cô giáo giúp tớ hiểu bài." },
+          { id: "u1_17", en: "boarding school", ipa: "/ˈbɔːdɪŋ skuːl/", type: "n", vi: "trường nội trú", exEn: "Students live at a boarding school.", exVi: "Học sinh sống tại trường nội trú." },
+          { id: "u1_18", en: "international school", ipa: "/ˌɪntəˈnæʃnəl skuːl/", type: "n", vi: "trường quốc tế", exEn: "She studies at an international school.", exVi: "Bạn ấy học ở một trường quốc tế." }
+        ]
+      },
+      {
+        unit: 2, title: "Unit 2: My House", desc: "Các loại nhà, phòng và đồ đạc trong nhà",
+        words: [
+          { id: "u2_1", en: "town house", ipa: "/ˈtaʊn haʊs/", type: "n", vi: "nhà phố", exEn: "My family lives in a town house.", exVi: "Gia đình tớ sống trong một ngôi nhà phố." },
+          { id: "u2_2", en: "country house", ipa: "/ˈkʌntri haʊs/", type: "n", vi: "nhà ở quê", exEn: "Grandma has a quiet country house.", exVi: "Bà có một ngôi nhà ở quê yên tĩnh." },
+          { id: "u2_3", en: "apartment / flat", ipa: "/əˈpɑːtmənt/ /flæt/", type: "n", vi: "căn hộ", exEn: "They live in a small apartment.", exVi: "Họ sống trong một căn hộ nhỏ." },
+          { id: "u2_4", en: "villa", ipa: "/ˈvɪlə/", type: "n", vi: "biệt thự", exEn: "A villa is usually larger than a flat.", exVi: "Một căn biệt thự thường lớn hơn căn hộ." },
+          { id: "u2_5", en: "living room", ipa: "/ˈlɪvɪŋ ruːm/", type: "n", vi: "phòng khách", exEn: "There is a sofa in the living room.", exVi: "Có một cái ghế sô-pha trong phòng khách." },
+          { id: "u2_6", en: "bedroom", ipa: "/ˈbedruːm/", type: "n", vi: "phòng ngủ", exEn: "My bedroom has two windows.", exVi: "Phòng ngủ của tớ có hai cửa sổ." },
+          { id: "u2_7", en: "kitchen", ipa: "/ˈkɪtʃɪn/", type: "n", vi: "nhà bếp", exEn: "Mom is cooking in the kitchen.", exVi: "Mẹ đang nấu ăn trong bếp." },
+          { id: "u2_8", en: "bathroom", ipa: "/ˈbɑːθruːm/", type: "n", vi: "phòng tắm", exEn: "Our house has two modern bathrooms.", exVi: "Nhà tớ có hai phòng tắm hiện đại." },
+          { id: "u2_9", en: "hall", ipa: "/hɔːl/", type: "n", vi: "sảnh", exEn: "Leave your shoes in the hall.", exVi: "Hãy để giày ở ngoài sảnh nhé." },
+          { id: "u2_10", en: "attic", ipa: "/ˈætɪk/", type: "n", vi: "gác mái", exEn: "We keep old boxes in the attic.", exVi: "Chúng tớ cất thùng cũ trên gác mái." },
+          { id: "u2_11", en: "wardrobe", ipa: "/ˈwɔːdrəʊb/", type: "n", vi: "tủ quần áo", exEn: "The wardrobe is between the bed and the desk.", exVi: "Tủ quần áo ở giữa giường và bàn." },
+          { id: "u2_12", en: "chest of drawers", ipa: "/ˌtʃest əv ˈdrɔːz/", type: "n", vi: "tủ ngăn kéo", exEn: "Put your socks in the chest of drawers.", exVi: "Hãy để tất vào tủ ngăn kéo." },
+          { id: "u2_13", en: "sink", ipa: "/sɪŋk/", type: "n", vi: "bồn rửa bát", exEn: "Wash the bowls in the sink.", exVi: "Hãy rửa bát ở bồn rửa." },
+          { id: "u2_14", en: "dishwasher", ipa: "/ˈdɪʃwɒʃə(r)/", type: "n", vi: "máy rửa bát", exEn: "The dishwasher helps save time.", exVi: "Máy rửa bát giúp tiết kiệm thời gian." },
+          { id: "u2_15", en: "fridge", ipa: "/frɪdʒ/", type: "n", vi: "tủ lạnh", exEn: "There are some eggs in the fridge.", exVi: "Có vài quả trứng trong tủ lạnh." },
+          { id: "u2_16", en: "microwave", ipa: "/ˈmaɪkrəweɪv/", type: "n", vi: "lò vi sóng", exEn: "Heat the milk in the microwave.", exVi: "Hâm nóng sữa bằng lò vi sóng." },
+          { id: "u2_17", en: "air conditioner", ipa: "/ˈeə kəndɪʃənə(r)/", type: "n", vi: "điều hòa", exEn: "Turn on the air conditioner, it's hot!", exVi: "Bật điều hòa lên đi, nóng quá!" },
+          { id: "u2_18", en: "poster", ipa: "/ˈpəʊstə(r)/", type: "n", vi: "áp phích", exEn: "There is a poster on the wall.", exVi: "Có một tấm áp phích trên tường." },
+          { id: "u2_19", en: "lamp", ipa: "/læmp/", type: "n", vi: "đèn bàn/đèn ngủ", exEn: "There is a lamp on my desk.", exVi: "Có một cái đèn trên bàn học của tớ." },
+          { id: "u2_20", en: "sofa", ipa: "/ˈsəʊfə/", type: "n", vi: "ghế sô-pha", exEn: "Sit down on the sofa.", exVi: "Ngồi xuống ghế sô-pha đi." }
+        ]
+      },
+      {
+        unit: 3, title: "Unit 3: My Friends", desc: "Ngoại hình và tính cách bạn bè",
+        words: [
+          { id: "u3_1", en: "long / short hair", ipa: "/lɒŋ/ /ʃɔːt heə/", type: "n phrase", vi: "tóc dài / ngắn", exEn: "She has long black hair.", exVi: "Cô ấy có mái tóc đen dài." },
+          { id: "u3_2", en: "curly / straight hair", ipa: "/ˈkɜːli/ /streɪt heə/", type: "n phrase", vi: "tóc xoăn / thẳng", exEn: "My cousin has curly hair.", exVi: "Em họ tớ có mái tóc xoăn." },
+          { id: "u3_3", en: "round / oval face", ipa: "/raʊnd/ /ˈəʊvl feɪs/", type: "n phrase", vi: "khuôn mặt tròn / trái xoan", exEn: "She has an oval face.", exVi: "Cô ấy có khuôn mặt trái xoan." },
+          { id: "u3_4", en: "chubby", ipa: "/ˈtʃʌbi/", type: "adj", vi: "mũm mĩm", exEn: "The baby has chubby cheeks.", exVi: "Em bé có đôi má mũm mĩm." },
+          { id: "u3_5", en: "slim", ipa: "/slɪm/", type: "adj", vi: "mảnh khảnh", exEn: "My sister is tall and slim.", exVi: "Chị tớ cao và mảnh khảnh." },
+          { id: "u3_6", en: "active", ipa: "/ˈæktɪv/", type: "adj", vi: "năng động", exEn: "Nam is very active and plays football.", exVi: "Nam rất năng động và chơi bóng đá." },
+          { id: "u3_7", en: "caring", ipa: "/ˈkeərɪŋ/", type: "adj", vi: "chu đáo", exEn: "She is a caring friend.", exVi: "Cô ấy là một người bạn chu đáo." },
+          { id: "u3_8", en: "clever / smart", ipa: "/ˈklevə/ /smɑːt/", type: "adj", vi: "thông minh", exEn: "My brother is very smart.", exVi: "Anh trai tớ rất thông minh." },
+          { id: "u3_9", en: "confident", ipa: "/ˈkɒnfɪdənt/", type: "adj", vi: "tự tin", exEn: "Be confident when you speak English.", exVi: "Hãy tự tin khi nói tiếng Anh nhé." },
+          { id: "u3_10", en: "creative", ipa: "/kriˈeɪtɪv/", type: "adj", vi: "sáng tạo", exEn: "Artists are very creative.", exVi: "Các nghệ sĩ rất sáng tạo." },
+          { id: "u3_11", en: "friendly", ipa: "/ˈfrendli/", type: "adj", vi: "thân thiện", exEn: "Everyone in my class is friendly.", exVi: "Mọi người trong lớp tớ đều thân thiện." },
+          { id: "u3_12", en: "funny", ipa: "/ˈfʌni/", type: "adj", vi: "vui tính", exEn: "He tells funny jokes.", exVi: "Cậu ấy kể chuyện rất vui tính." },
+          { id: "u3_13", en: "hard-working", ipa: "/ˌhɑːd ˈwɜːkɪŋ/", type: "adj", vi: "chăm chỉ", exEn: "Khoa is very hard-working.", exVi: "Khoa rất chăm chỉ." },
+          { id: "u3_14", en: "helpful", ipa: "/ˈhelpfl/", type: "adj", vi: "hay giúp đỡ", exEn: "My best friend is helpful.", exVi: "Bạn thân của tớ rất hay giúp đỡ." },
+          { id: "u3_15", en: "kind", ipa: "/kaɪnd/", type: "adj", vi: "tốt bụng", exEn: "Thank you, you are so kind!", exVi: "Cảm ơn bạn, bạn thật tốt bụng!" },
+          { id: "u3_16", en: "patient", ipa: "/ˈpeɪʃnt/", type: "adj", vi: "kiên nhẫn", exEn: "Our teacher is very patient.", exVi: "Cô giáo của chúng tớ rất kiên nhẫn." },
+          { id: "u3_17", en: "shy", ipa: "/ʃaɪ/", type: "adj", vi: "nhút nhát", exEn: "Don't be shy in class.", exVi: "Đừng nhút nhát ở trong lớp nhé." },
+          { id: "u3_18", en: "sporty", ipa: "/ˈspɔːti/", type: "adj", vi: "yêu thể thao", exEn: "Minh is sporty and runs every day.", exVi: "Minh yêu thể thao và chạy mỗi ngày." },
+          { id: "u3_19", en: "talkative", ipa: "/ˈtɔːkətɪv/", type: "adj", vi: "nói nhiều", exEn: "My little sister is talkative.", exVi: "Em gái tớ rất hay nói." }
+        ]
+      },
+      {
+        unit: 4, title: "Unit 4: My Neighbourhood", desc: "Địa điểm, miêu tả khu phố và chỉ đường",
+        words: [
+          { id: "u4_1", en: "square", ipa: "/skweə(r)/", type: "n", vi: "quảng trường", exEn: "There is a big square in the city.", exVi: "Có một quảng trường lớn trong thành phố." },
+          { id: "u4_2", en: "cathedral", ipa: "/kəˈθiːdrəl/", type: "n", vi: "nhà thờ lớn", exEn: "Tourists visit the old cathedral.", exVi: "Du khách tham quan nhà thờ cổ." },
+          { id: "u4_3", en: "railway station", ipa: "/ˈreɪlweɪ steɪʃn/", type: "n", vi: "ga xe lửa", exEn: "Where is the nearest railway station?", exVi: "Ga xe lửa gần nhất ở đâu vậy?" },
+          { id: "u4_4", en: "art gallery", ipa: "/ˈɑːt ɡæləri/", type: "n", vi: "phòng tranh", exEn: "The art gallery is next to the museum.", exVi: "Phòng tranh ở cạnh bảo tàng." },
+          { id: "u4_5", en: "palace", ipa: "/ˈpæləs/", type: "n", vi: "cung điện", exEn: "The king lived in a palace.", exVi: "Nhà vua sống trong một cung điện." },
+          { id: "u4_6", en: "memorial", ipa: "/məˈmɔːriəl/", type: "n", vi: "đài tưởng niệm", exEn: "We visited the war memorial.", exVi: "Chúng tớ đã thăm đài tưởng niệm." },
+          { id: "u4_7", en: "temple", ipa: "/ˈtempl/", type: "n", vi: "đền", exEn: "There is a temple on the hill.", exVi: "Có một ngôi đền trên đồi." },
+          { id: "u4_8", en: "market", ipa: "/ˈmɑːkɪt/", type: "n", vi: "chợ", exEn: "Mom buys fresh vegetables at the market.", exVi: "Mẹ mua rau tươi ở chợ." },
+          { id: "u4_9", en: "supermarket", ipa: "/ˈsuːpəmɑːkɪt/", type: "n", vi: "siêu thị", exEn: "The supermarket is very convenient.", exVi: "Siêu thị rất tiện lợi." },
+          { id: "u4_10", en: "post office", ipa: "/ˈpəʊst ɒfɪs/", type: "n", vi: "bưu điện", exEn: "Send a letter at the post office.", exVi: "Gửi thư ở bưu điện." },
+          { id: "u4_11", en: "sports centre", ipa: "/ˈspɔːts sentə(r)/", type: "n", vi: "trung tâm thể thao", exEn: "I swim at the sports centre.", exVi: "Tớ bơi ở trung tâm thể thao." },
+          { id: "u4_12", en: "peaceful", ipa: "/ˈpiːsfl/", type: "adj", vi: "yên bình", exEn: "Village life is peaceful.", exVi: "Cuộc sống ở làng thật yên bình." },
+          { id: "u4_13", en: "quiet", ipa: "/ˈkwaɪət/", type: "adj", vi: "yên tĩnh", exEn: "The mountains are very quiet.", exVi: "Vùng núi rất yên tĩnh." },
+          { id: "u4_14", en: "crowded", ipa: "/ˈkraʊdɪd/", type: "adj", vi: "đông đúc", exEn: "The street is crowded today.", exVi: "Con đường hôm nay đông đúc." },
+          { id: "u4_15", en: "noisy", ipa: "/ˈnɔɪzi/", type: "adj", vi: "ồn ào", exEn: "Big cities are noisy.", exVi: "Các thành phố lớn rất ồn ào." },
+          { id: "u4_16", en: "polluted", ipa: "/pəˈluːtɪd/", type: "adj", vi: "ô nhiễm", exEn: "The river is polluted.", exVi: "Dòng sông bị ô nhiễm." },
+          { id: "u4_17", en: "convenient", ipa: "/kənˈviːniənt/", type: "adj", vi: "thuận tiện", exEn: "Living near school is convenient.", exVi: "Sống gần trường rất thuận tiện." },
+          { id: "u4_18", en: "modern", ipa: "/ˈmɒdn/", type: "adj", vi: "hiện đại", exEn: "This shopping centre is modern.", exVi: "Trung tâm mua sắm này hiện đại." },
+          { id: "u4_19", en: "historic", ipa: "/hɪˈstɒrɪk/", type: "adj", vi: "cổ kính", exEn: "Hoi An is a historic town.", exVi: "Hội An là một phố cổ kính." },
+          { id: "u4_20", en: "narrow", ipa: "/ˈnærəʊ/", type: "adj", vi: "chật hẹp", exEn: "The alleys are very narrow.", exVi: "Các con hẻm rất chật hẹp." }
+        ]
+      },
+      {
+        unit: 5, title: "Unit 5: Natural Wonders of Viet Nam", desc: "Cảnh quan thiên nhiên và đồ dùng du lịch",
+        words: [
+          { id: "u5_1", en: "natural wonder", ipa: "/ˈnætʃrəl ˈwʌndə(r)/", type: "n", vi: "kì quan thiên nhiên", exEn: "Ha Long Bay is a natural wonder.", exVi: "Vịnh Hạ Long là một kì quan thiên nhiên." },
+          { id: "u5_2", en: "mountain", ipa: "/ˈmaʊntən/", type: "n", vi: "núi", exEn: "Fansipan is the highest mountain.", exVi: "Fansipan là ngọn núi cao nhất." },
+          { id: "u5_3", en: "cave", ipa: "/keɪv/", type: "n", vi: "hang động", exEn: "Son Doong is the largest cave.", exVi: "Sơn Đoòng là hang động lớn nhất." },
+          { id: "u5_4", en: "island", ipa: "/ˈaɪlənd/", type: "n", vi: "hòn đảo", exEn: "Phu Quoc Island is larger than Con Dao.", exVi: "Đảo Phú Quốc lớn hơn Côn Đảo." },
+          { id: "u5_5", en: "bay", ipa: "/beɪ/", type: "n", vi: "vịnh", exEn: "We visited Ha Long Bay.", exVi: "Chúng tớ đã thăm Vịnh Hạ Long." },
+          { id: "u5_6", en: "desert", ipa: "/ˈdezət/", type: "n", vi: "sa mạc", exEn: "It is very hot in the desert.", exVi: "Ở sa mạc rất nóng." },
+          { id: "u5_7", en: "waterfall", ipa: "/ˈwɔːtəfɔːl/", type: "n", vi: "thác nước", exEn: "The waterfall looks breathtaking.", exVi: "Thác nước trông thật ngoạn mục." },
+          { id: "u5_8", en: "forest", ipa: "/ˈfɒrɪst/", type: "n", vi: "rừng", exEn: "Don't leave litter in the forest.", exVi: "Đừng vứt rác trong rừng." },
+          { id: "u5_9", en: "valley", ipa: "/ˈvæli/", type: "n", vi: "thung lũng", exEn: "A green valley lies below.", exVi: "Một thung lũng xanh nằm phía dưới." },
+          { id: "u5_10", en: "breathtaking", ipa: "/ˈbreθteɪkɪŋ/", type: "adj", vi: "ngoạn mục", exEn: "The view is breathtaking!", exVi: "Cảnh đẹp thật ngoạn mục!" },
+          { id: "u5_11", en: "backpack", ipa: "/ˈbækpæk/", type: "n", vi: "ba lô", exEn: "Put your clothes in the backpack.", exVi: "Để quần áo vào ba lô đi." },
+          { id: "u5_12", en: "sleeping bag", ipa: "/ˈsliːpɪŋ bæɡ/", type: "n", vi: "túi ngủ", exEn: "Bring a warm sleeping bag.", exVi: "Hãy mang một chiếc túi ngủ ấm." },
+          { id: "u5_13", en: "suncream", ipa: "/ˈsʌnkriːm/", type: "n", vi: "kem chống nắng", exEn: "Use suncream at the beach.", exVi: "Dùng kem chống nắng ở bãi biển." },
+          { id: "u5_14", en: "plaster", ipa: "/ˈplɑːstə(r)/", type: "n", vi: "băng cá nhân", exEn: "I need a plaster for my cut.", exVi: "Tớ cần băng cá nhân cho vết cắt." },
+          { id: "u5_15", en: "painkillers", ipa: "/ˈpeɪnkɪləz/", type: "n", vi: "thuốc giảm đau", exEn: "Take painkillers when needed.", exVi: "Uống thuốc giảm đau khi cần." },
+          { id: "u5_16", en: "scissors", ipa: "/ˈsɪzəz/", type: "n", vi: "cái kéo", exEn: "Pass me the scissors, please.", exVi: "Đưa tớ cái kéo với." },
+          { id: "u5_17", en: "waterproof coat", ipa: "/ˈwɔːtəpruːf kəʊt/", type: "n", vi: "áo khoác chống thấm nước", exEn: "Wear a waterproof coat when it rains.", exVi: "Mặc áo khoác chống thấm khi trời mưa." }
+        ]
+      },
+      {
+        unit: 6, title: "Unit 6: Our Tet Holiday", desc: "Biểu tượng, hoạt động và phong tục ngày Tết",
+        words: [
+          { id: "u6_1", en: "peach blossom", ipa: "/piːtʃ ˈblɒsəm/", type: "n", vi: "hoa đào", exEn: "People decorate with peach blossoms in the North.", exVi: "Người miền Bắc trang trí bằng hoa đào." },
+          { id: "u6_2", en: "apricot blossom", ipa: "/ˈeɪprɪkɒt ˈblɒsəm/", type: "n", vi: "hoa mai", exEn: "Apricot blossoms are yellow.", exVi: "Hoa mai có màu vàng." },
+          { id: "u6_3", en: "kumquat tree", ipa: "/ˈkʌmkwɒt triː/", type: "n", vi: "cây quất", exEn: "We buy a kumquat tree for Tet.", exVi: "Nhà tớ mua cây quất đón Tết." },
+          { id: "u6_4", en: "banh chung", ipa: "/bɑːn tʃʊŋ/", type: "n", vi: "bánh chưng", exEn: "We make banh chung together.", exVi: "Chúng tớ cùng nhau gói bánh chưng." },
+          { id: "u6_5", en: "lucky money", ipa: "/ˈlʌki ˈmʌni/", type: "n", vi: "tiền lì xì", exEn: "Children love receiving lucky money.", exVi: "Trẻ em thích nhận tiền lì xì." },
+          { id: "u6_6", en: "fireworks", ipa: "/ˈfaɪəwɜːks/", type: "n", vi: "pháo hoa", exEn: "We watch fireworks at midnight.", exVi: "Chúng tớ xem pháo hoa lúc nửa đêm." },
+          { id: "u6_7", en: "lantern", ipa: "/ˈlæntən/", type: "n", vi: "đèn lồng", exEn: "Hang the red lantern outside.", exVi: "Treo chiếc đèn lồng đỏ bên ngoài nhé." },
+          { id: "u6_8", en: "calendar", ipa: "/ˈkælɪndə(r)/", type: "n", vi: "lịch", exEn: "Look at the new calendar.", exVi: "Xem cuốn lịch mới này." },
+          { id: "u6_9", en: "gathering", ipa: "/ˈɡæðərɪŋ/", type: "n", vi: "sự sum họp", exEn: "Tet is a time for family gathering.", exVi: "Tết là dịp gia đình sum họp." },
+          { id: "u6_10", en: "relative", ipa: "/ˈrelətɪv/", type: "n", vi: "họ hàng", exEn: "We visit our relatives at Tet.", exVi: "Chúng tớ đi thăm họ hàng dịp Tết." },
+          { id: "u6_11", en: "clean and decorate", ipa: "/kliːn ænd ˈdekəreɪt/", type: "v phrase", vi: "dọn và trang trí nhà", exEn: "We clean and decorate the house.", exVi: "Chúng tớ dọn và trang trí nhà cửa." },
+          { id: "u6_12", en: "wish sb a Happy New Year", ipa: "/wɪʃ .../", type: "v phrase", vi: "chúc ai năm mới vui vẻ", exEn: "They wish each other a Happy New Year.", exVi: "Họ chúc nhau năm mới vui vẻ." },
+          { id: "u6_13", en: "break things", ipa: "/breɪk θɪŋz/", type: "v phrase", vi: "làm vỡ đồ", exEn: "You shouldn't break things at Tet.", exVi: "Bạn không nên làm vỡ đồ ngày Tết." }
+        ]
+      }
+    ];
+
+    const ALL_WORDS = VOCAB_UNITS.flatMap(u => u.words.map(w => ({ ...w, unit: u.unit })));
+
+    const GRAMMAR_LESSONS = [
+      {
+        id: "g1", unit: 1, title: "Unit 1: Thì hiện tại đơn (Present Simple)",
+        summary: "Nói về thói quen hàng ngày, việc lặp đi lặp lại hoặc sự thật hiển nhiên.",
+        formula: [
+          "(+) Khẳng định: S + V (nguyên mẫu) / V-s/es  (He/She/It/Tên riêng → thêm s/es)",
+          "(-) Phủ định: S + do not (don't) / does not (doesn't) + V nguyên mẫu",
+          "(?) Nghi vấn: Do / Does + S + V nguyên mẫu?"
+        ],
+        signals: "always (luôn luôn), usually (thường), often (hay), sometimes (thỉnh thoảng), every day/week (mỗi ngày/tuần), on Saturdays...",
+        usage: "Dùng khi bạn kể về lịch học, thói quen sinh hoạt hàng ngày.",
+        mistakes: [
+          "Quên thêm -s/-es sau chủ ngữ He/She/It (Sai: She drink tea → Đúng: She drinks tea).",
+          "Đã có doesn't rồi mà vẫn thêm s vào động từ (Sai: Hung doesn't goes → Đúng: Hung doesn't go)."
+        ],
+        tip: "Mẹo nhớ: 'Ông Sáu chạy xe SH' → nếu động từ tận cùng bằng o, s, ch, x, sh thì thêm -es. Còn lại thêm -s!",
+        examples: [
+          { en: "My mother always drinks a cup of tea in the morning.", vi: "Mẹ tớ luôn uống một tách trà vào buổi sáng.", why: "'My mother' là số ít (ngôi 3 số ít) và có dấu hiệu 'always' nên drink → drinks." },
+          { en: "Hung doesn't go to the library on Saturdays.", vi: "Hùng không đến thư viện vào các thứ Bảy.", why: "Câu phủ định với 'Hung' (số ít) dùng doesn't + V nguyên mẫu (go)." },
+          { en: "Mai often reads comic books in the living room.", vi: "Mai thường đọc truyện tranh ở phòng khách.", why: "Có 'often' và chủ ngữ 'Mai' nên read → reads." }
+        ],
+        steps: [
+          "Bước 1: Đọc kỹ câu, tìm dấu hiệu thời gian (always, often, every day...).",
+          "Bước 2: Xác định chủ ngữ là số ít (He/She/It/1 người) hay số nhiều (I/You/We/They/nhiều người).",
+          "Bước 3: Xem câu là khẳng định (+), phủ định (-) hay câu hỏi (?).",
+          "Bước 4: Chia động từ đúng công thức và kiểm tra lại!"
+        ],
+        quiz: [
+          { q: "My mother always _______ a cup of tea in the morning.", opts: ["drink", "drinks", "drinking", "is drinking"], ans: 1, hint1: "Có từ 'always' → dùng thì hiện tại đơn.", hint2: "'My mother' là ngôi 3 số ít → động từ thêm s/es.", exp: "'My mother' là số ít nên chia hiện tại đơn: drinks." },
+          { q: "Hung _______ to the library on Saturdays.", opts: ["don't go", "doesn't goes", "doesn't go", "isn't go"], ans: 2, hint1: "'on Saturdays' là thói quen lặp lại.", hint2: "Phủ định với 'Hung' dùng doesn't + V nguyên mẫu.", exp: "Sau doesn't phải là động từ nguyên mẫu 'go'." },
+          { q: "We _______ uniforms every Monday.", opts: ["wear", "wears", "wearing", "is wearing"], ans: 0, hint1: "Chủ ngữ là 'We' (chúng tôi - số nhiều).", hint2: "Chủ ngữ số nhiều → giữ nguyên động từ.", exp: "'We' đi với động từ nguyên mẫu 'wear'." }
+        ]
+      },
+      {
+        id: "g2", unit: 2, title: "Unit 2: Giới từ chỉ vị trí (Prepositions of Place)",
+        summary: "Cho biết đồ vật hoặc địa điểm nằm Ở ĐÂU so với vật khác.",
+        formula: [
+          "in: ở bên trong | on: ở trên bề mặt | under: ở bên dưới",
+          "behind: phía sau | in front of: phía trước",
+          "next to: bên cạnh | opposite: đối diện",
+          "between A and B: ở giữa A và B"
+        ],
+        signals: "Thường đứng sau động từ to be (is/are) và trước tên đồ vật/địa điểm.",
+        usage: "Dùng để miêu tả phòng học, nhà ở, hoặc vị trí trên bản đồ.",
+        mistakes: [
+          "Dùng thiếu 'and' trong cấu trúc 'between ... and ...' (Đúng: between the bank and the café).",
+          "Nhầm 'in' và 'on' (Trên mặt sàn, mặt bàn, trên tường → luôn dùng ON)."
+        ],
+        tip: "Mẹo: Cứ nằm trên bề mặt phẳng (bàn, tường, sàn nhà) thì 99% dùng ON!",
+        examples: [
+          { en: "There is a poster on the wall.", vi: "Có một tấm áp phích trên tường.", why: "Áp phích dán trên bề mặt tường → dùng 'on'." },
+          { en: "There is a soft carpet on the floor.", vi: "Có một tấm thảm mềm trên sàn nhà.", why: "Thảm trải trên bề mặt sàn → dùng 'on'." },
+          { en: "The cinema is between the bank and the café.", vi: "Rạp chiếu phim ở giữa ngân hàng và quán cà phê.", why: "Có 2 địa điểm (A and B) → dùng 'between'." }
+        ],
+        steps: [
+          "Bước 1: Đọc xem có mấy đồ vật/địa điểm làm mốc?",
+          "Bước 2: Nếu có 'A and B' → chọn ngay 'between'.",
+          "Bước 3: Nếu là bề mặt (floor, wall, table) → chọn 'on'. Nếu ở trong không gian kín (box, fridge, room) → chọn 'in'."
+        ],
+        quiz: [
+          { q: "There is a soft carpet _______ the floor in my living room.", opts: ["in", "on", "under", "behind"], ans: 1, hint1: "Tấm thảm nằm ở đâu so với sàn nhà?", hint2: "Bề mặt sàn nhà → dùng giới từ 'trên bề mặt'.", exp: "Dùng 'on' cho bề mặt sàn (on the floor)." },
+          { q: "The art gallery is _______ the museum and the post office.", opts: ["next", "between", "in front", "opposite"], ans: 1, hint1: "Phía sau có chữ 'and' nối 2 địa điểm.", hint2: "Ở giữa A and B dùng từ gì?", exp: "Cấu trúc 'between A and B' nghĩa là ở giữa A và B." },
+          { q: "There is some milk _______ the fridge.", opts: ["in", "on", "between", "under"], ans: 0, hint1: "Sữa để ở bên trong tủ lạnh.", hint2: "'Bên trong' là giới từ nào?", exp: "Bên trong không gian kín (tủ lạnh) dùng 'in'." }
+        ]
+      },
+      {
+        id: "g3", unit: 3, title: "Unit 3: Sở hữu cách & Have/has",
+        summary: "Miêu tả ngoại hình, đặc điểm của bạn bè và nói đồ vật thuộc về ai.",
+        formula: [
+          "Have: I / You / We / They / danh từ số nhiều + have",
+          "Has: He / She / It / tên một người + has",
+          "Sở hữu cách: tên người + 's + đồ vật (Nam's book = sách của Nam)"
+        ],
+        signals: "Dùng have/has để nói ai có đặc điểm gì; dùng 's để nói đồ vật thuộc về ai.",
+        usage: "Dùng khi miêu tả bạn bè: tóc, mắt, khuôn mặt và nói về đồ vật của một người.",
+        mistakes: [
+          "Nhầm have và has (Sai: She have long hair → Đúng: She has long hair).",
+          "Quên dấu ' trước s trong sở hữu cách (Mai's bag = cặp của Mai)."
+        ],
+        tip: "Mẹo nhớ: He/She/It HAS; I/You/We/They HAVE. Muốn nói 'của ai' thì thêm 's sau tên người.",
+        examples: [
+          { en: "My sister has big brown eyes.", vi: "Chị/em gái tớ có đôi mắt nâu to.", why: "My sister là một người nên dùng has." },
+          { en: "Nam and Minh have short hair.", vi: "Nam và Minh có mái tóc ngắn.", why: "Hai người là chủ ngữ số nhiều nên dùng have." },
+          { en: "This is Lan's pencil case.", vi: "Đây là hộp bút của Lan.", why: "Lan's cho biết chiếc hộp bút thuộc về Lan." }
+        ],
+        steps: [
+          "Bước 1: Nhìn chủ ngữ: một người (he/she/it) hay nhiều người (they).",
+          "Bước 2: Chọn has cho một người; chọn have cho I/you/we/they và chủ ngữ số nhiều.",
+          "Bước 3: Nếu diễn tả đồ vật thuộc về ai, thêm 's sau tên người."
+        ],
+        quiz: [
+          { q: "My best friend _______ a round face.", opts: ["have", "has", "are", "is"], ans: 1, hint1: "My best friend là một người.", hint2: "Một người (he/she) dùng has.", exp: "My best friend has a round face." },
+          { q: "Mai and Hoa _______ long black hair.", opts: ["has", "is", "have", "am"], ans: 2, hint1: "Mai and Hoa là hai người.", hint2: "Chủ ngữ số nhiều dùng have.", exp: "Mai and Hoa have long black hair." },
+          { q: "This is _______ school bag. (the bag belongs to Nam)", opts: ["Nam", "Nams", "Nam's", "Nams'"], ans: 2, hint1: "Chiếc cặp thuộc về Nam.", hint2: "Tên một người + 's.", exp: "Nam's school bag = cặp sách của Nam." }
+        ]
+      },
+      {
+        id: "g4", unit: 4, title: "Unit 4: So sánh hơn (Comparative Adjectives)",
+        summary: "Dùng để so sánh giữa 2 người, 2 vật hoặc 2 địa điểm (thường có chữ THAN).",
+        formula: [
+          "Tính từ ngắn (1 âm tiết): adj-er + than (VD: larger than, cooler than, fresher than)",
+          "Tính từ dài (2+ âm tiết): more + adj + than (VD: more peaceful than, more convenient than)",
+          "Bất quy tắc: good → better | bad → worse"
+        ],
+        signals: "Trong câu luôn có từ 'than' (hơn).",
+        usage: "So sánh A hơn B (VD: Đà Lạt mát hơn Nha Trang).",
+        mistakes: [
+          "Thêm cả 'more' lẫn '-er' (Sai: more larger → Đúng: larger).",
+          "Dùng '-er' cho tính từ dài (Sai: peacefuler → Đúng: more peaceful)."
+        ],
+        tip: "Mẹo: Đếm số lần mở miệng đọc. 1 tiếng (large, cool, big) → thêm -er. Từ 2 tiếng trở lên (peace-ful, mo-dern) → thêm MORE ở trước!",
+        examples: [
+          { en: "Life in the countryside is more peaceful than life in a big city.", vi: "Cuộc sống ở nông thôn yên bình hơn ở thành phố lớn.", why: "'peaceful' là tính từ dài → more peaceful than." },
+          { en: "A villa is usually larger than an apartment.", vi: "Một căn biệt thự thường lớn hơn một căn hộ.", why: "'large' là tính từ ngắn (có sẵn e) → thêm r thành larger." },
+          { en: "Da Lat is cooler than Nha Trang.", vi: "Đà Lạt mát mẻ hơn Nha Trang.", why: "'cool' là tính từ ngắn → cooler than." }
+        ],
+        steps: [
+          "Bước 1: Thấy chữ 'than' → biết ngay là So sánh hơn.",
+          "Bước 2: Xác định tính từ ngắn hay dài (hay bất quy tắc good/bad).",
+          "Bước 3: Áp dụng đúng công thức adj-er hoặc more + adj."
+        ],
+        quiz: [
+          { q: "Life in the countryside is _______ than life in a big city.", opts: ["peaceful", "most peaceful", "more peaceful", "peacefuler"], ans: 2, hint1: "Có 'than' → so sánh hơn.", hint2: "'peaceful' đọc 2 âm tiết (tính từ dài).", exp: "Tính từ dài dùng 'more + adj + than' → more peaceful." },
+          { q: "A villa is usually _______ than an apartment.", opts: ["larger", "more large", "largest", "as large"], ans: 0, hint1: "Có 'than' → so sánh hơn.", hint2: "'large' là tính từ ngắn.", exp: "Tính từ ngắn 'large' thêm -r → larger." },
+          { q: "The yellow bag is heavier than the black bag. → The black bag is _______ than the yellow bag.", opts: ["heavy", "lighter", "more light", "lightest"], ans: 1, hint1: "Trái nghĩa với heavier (nặng hơn) là nhẹ hơn.", hint2: "'light' là tính từ ngắn → thêm -er.", exp: "light → lighter (nhẹ hơn)." }
+        ]
+      },
+      {
+        id: "g5", unit: 5, title: "Unit 5: Danh từ đếm được/không đếm được & Must / Mustn't",
+        summary: "Phân biệt danh từ đếm được/không đếm được và nói điều PHẢI / KHÔNG ĐƯỢC LÀM.",
+        formula: [
+          "Danh từ đếm được: a mountain, two islands, many caves",
+          "Danh từ không đếm được: water, air, sand; không dùng a/an trực tiếp",
+          "Must / Mustn't + động từ nguyên mẫu (V): must protect, mustn't litter"
+        ],
+        signals: "many đi với danh từ đếm được số nhiều; much đi với danh từ không đếm được. Must/Mustn't + V nguyên mẫu.",
+        usage: "Dùng khi nói về thiên nhiên, địa danh và các quy tắc an toàn khi tham quan.",
+        mistakes: [
+          "Dùng 'to' sau must/mustn't (Sai: You must to bring → Đúng: You must bring).",
+          "Nhầm nghĩa must (phải) với mustn't (không được phép)."
+        ],
+        tip: "Mẹo: Hễ thấy việc xấu (xả rác, hái hoa, chụp ảnh nơi cấm) → chọn ngay MUSTN'T!",
+        examples: [
+          { en: "You mustn't pick flowers or walk on the grass in the park.", vi: "Bạn không được hái hoa hay dẫm lên cỏ trong công viên.", why: "Hành động bị cấm → dùng mustn't + V nguyên mẫu." },
+          { en: "Visitors must follow the safety rules.", vi: "Du khách phải tuân theo các quy tắc an toàn.", why: "Quy định bắt buộc → dùng must." },
+          { en: "There is some water in the cave.", vi: "Có một ít nước trong hang.", why: "water là danh từ không đếm được nên không dùng a/an." }
+        ],
+        steps: [
+          "Bước 1: Xác định danh từ có đếm được từng cái hay không.",
+          "Bước 2: Danh từ không đếm được không thêm -s và không dùng a/an trực tiếp.",
+          "Bước 3: Xác định quy định: phải làm → must; bị cấm → mustn't. Sau cả hai dùng V nguyên mẫu."
+        ],
+        quiz: [
+          { q: "You _______ pick flowers or walk on the grass in the park.", opts: ["must", "should", "mustn't", "can"], ans: 2, hint1: "Hái hoa trong công viên là việc tốt hay bị cấm?", hint2: "Việc bị cấm dùng 'mustn't'.", exp: "Không được hái hoa → dùng mustn't." },
+          { q: "Visitors _______ follow the safety rules when climbing the mountain.", opts: ["must", "mustn't", "shouldn't", "can't"], ans: 0, hint1: "Tuân thủ quy tắc an toàn là việc bắt buộc.", hint2: "Bắt buộc dùng 'must'.", exp: "Phải tuân theo quy tắc → must." },
+          { q: "You must not _______ photos in the museum.", opts: ["taking", "to take", "take", "takes"], ans: 2, hint1: "Sau must / must not động từ ở dạng nào?", hint2: "Luôn ở dạng nguyên mẫu.", exp: "Sau must not + V nguyên mẫu → take." }
+        ]
+      },
+      {
+        id: "g6", unit: 6, title: "Unit 6: Should / Shouldn't & Từ chỉ số lượng",
+        summary: "Đưa ra lời khuyên (nên / không nên) và nói về số lượng (một vài, nhiều, ít).",
+        formula: [
+          "Should (nên) / Shouldn't (không nên) + V nguyên mẫu",
+          "some: một vài (câu khẳng định +)",
+          "any: bất kì (câu phủ định - và câu hỏi ?)",
+          "many (+ danh từ đếm được số nhiều) | much (+ danh từ không đếm được) | a few (+ N đếm được số nhiều: một ít)"
+        ],
+        signals: "Dấu hỏi (?) hoặc 'not' → chú ý 'any'.",
+        usage: "Dùng để khuyên bạn bè ngày Tết và hỏi đồ ăn trong tủ lạnh.",
+        mistakes: [
+          "Dùng 'some' trong câu hỏi Yes/No thông thường (Sai: Are there some eggs? → Đúng: Are there any eggs?).",
+          "Dùng 'much' với danh từ đếm được số nhiều như cars, eggs."
+        ],
+        tip: "Mẹo: Thấy dấu chấm hỏi '?' hoặc chữ 'not' → ưu tiên chọn ANY!",
+        examples: [
+          { en: "Are there any eggs left in the fridge?", vi: "Còn quả trứng nào trong tủ lạnh không?", why: "Đây là câu hỏi (?) → dùng any." },
+          { en: "There are not many cars in this village now.", vi: "Hiện tại không có nhiều ô tô ở ngôi làng này.", why: "'cars' đếm được số nhiều → dùng many." },
+          { en: "You shouldn't break things at Tet.", vi: "Bạn không nên làm vỡ đồ vào dịp Tết.", why: "Lời khuyên không nên làm → shouldn't + V." }
+        ],
+        steps: [
+          "Bước 1: Kiểm tra loại câu: Khẳng định (+), Phủ định (-) hay Câu hỏi (?).",
+          "Bước 2: Kiểm tra danh từ sau chỗ trống có 's/es' (đếm được số nhiều) hay không.",
+          "Bước 3: Áp dụng đúng some / any / many / much."
+        ],
+        quiz: [
+          { q: "Are there _______ eggs left in the fridge?", opts: ["a little", "much", "any", "some"], ans: 2, hint1: "Đây là câu hỏi có dấu '?'.", hint2: "Câu hỏi và phủ định dùng từ gì?", exp: "Trong câu hỏi thông thường, dùng 'any'." },
+          { q: "There are not _______ cars in this village now.", opts: ["much", "many", "a little", "any of"], ans: 1, hint1: "'cars' là danh từ đếm được số nhiều (có chữ s).", hint2: "Đi với N đếm được số nhiều dùng 'many'.", exp: "cars đếm được số nhiều → dùng many." },
+          { q: "You _______ visit your grandparents at Tet.", opts: ["should", "shouldn't", "mustn't", "aren't"], ans: 0, hint1: "Thăm ông bà dịp Tết là việc nên làm.", hint2: "Khuyên nên làm dùng 'should'.", exp: "Việc tốt nên làm → should." }
+        ]
+      }
+    ];
+
+    const PRONUN_QUESTIONS = [
+      { id: "p1", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["book<u>s</u>", "lamp<u>s</u>", "photo<u>s</u>", "sink<u>s</u>"], ans: 2, rule: "Đuôi -s/-es", exp: "books, lamps, sinks tận cùng bằng âm vô thanh /k/, /p/ → đọc là /s/. Riêng 'photos' tận cùng bằng nguyên âm → đọc là /z/." },
+      { id: "p2", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["wish<u>es</u>", "branch<u>es</u>", "hous<u>es</u>", "cloth<u>es</u>"], ans: 3, rule: "Đuôi -s/-es", exp: "wishes, branches, houses tận cùng bằng âm gió (/ʃ/, /tʃ/, /s/) → đọc là /ɪz/. Riêng 'clothes' đọc là /z/." },
+      { id: "p3", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["c<u>a</u>ndy", "pl<u>a</u>nt", "f<u>a</u>ther", "p<u>a</u>ss"], ans: 0, rule: "Âm /ɑː/ và /æ/", exp: "plant, father, pass đọc là /ɑː/. Riêng 'candy' đọc là /æ/." },
+      { id: "p4", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["p<u>ea</u>ceful", "cl<u>ea</u>n", "gr<u>ea</u>t", "t<u>ea</u>cher"], ans: 2, rule: "Âm /iː/ và /eɪ/", exp: "peaceful, clean, teacher có 'ea' đọc là /iː/. Riêng 'great' đọc là /eɪ/." },
+      { id: "p5", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["ch<u>ea</u>p", "p<u>ea</u>ceful", "br<u>ea</u>k", "s<u>ea</u>food"], ans: 2, rule: "Âm /iː/ và /eɪ/", exp: "cheap, peaceful, seafood đọc là /iː/. Riêng 'break' đọc là /eɪ/." },
+      { id: "p6", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["c<u>o</u>mpass", "M<u>o</u>nday", "f<u>a</u>ther", "st<u>u</u>dy"], ans: 2, rule: "Âm /ʌ/ và /ɑː/", exp: "compass, Monday, study đọc là /ʌ/. Riêng 'father' đọc là /ɑː/." },
+      { id: "p7", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["h<u>i</u>storic", "p<u>ea</u>ceful", "v<u>i</u>llage", "c<u>i</u>ty"], ans: 1, rule: "Âm /ɪ/ và /iː/", exp: "historic, village, city đọc là /ɪ/. Riêng 'peaceful' đọc là /iː/." },
+      { id: "p8", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["<u>s</u>pring", "blo<u>ss</u>om", "<u>s</u>ugar", "<u>c</u>elebrate"], ans: 2, rule: "Âm /s/ và /ʃ/", exp: "spring, blossom, celebrate đọc là /s/. Riêng 'sugar' đặc biệt đọc là /ʃ/." },
+      { id: "p9", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["wi<u>sh</u>", "<u>sh</u>opping", "<u>sp</u>ecial", "<u>s</u>ummer"], ans: 3, rule: "Âm /ʃ/ và /s/", exp: "wish, shopping, special đọc là /ʃ/. Riêng 'summer' đọc là /s/." },
+      { id: "p10", q: "Chọn từ có phần gạch chân phát âm khác:", opts: ["c<u>ou</u>sin", "g<u>a</u>rden", "sm<u>a</u>rt", "p<u>a</u>rk"], ans: 0, rule: "Âm /ʌ/ và /ɑː/", exp: "garden, smart, park đọc là /ɑː/. Riêng 'cousin' đọc là /ʌ/." }
+    ];
+
+    const MCQ_BANK = [
+      { id: "m1", topic: "Unit 3 - Từ vựng", q: "My best friend is very _______. He always helps me with difficult exercises.", opts: ["shy", "helpful", "talkative", "careless"], ans: 1, hint1: "Đọc câu sau: 'He always helps me' (Cậu ấy luôn giúp tớ).", hint2: "Từ nào nghĩa là 'hay giúp đỡ'?", exp: "helpful = hay giúp đỡ." },
+      { id: "m2", topic: "Unit 4 - So sánh hơn", q: "Life in the countryside is _______ than life in a big city.", opts: ["peaceful", "most peaceful", "more peaceful", "peacefuler"], ans: 2, hint1: "Có 'than' → so sánh hơn.", hint2: "'peaceful' là tính từ dài.", exp: "So sánh hơn với tính từ dài: more + adj + than → more peaceful." },
+      { id: "m3", topic: "Unit 5 - Must/Mustn't", q: "You _______ pick flowers or walk on the grass in the park.", opts: ["must", "should", "mustn't", "can"], ans: 2, hint1: "Hái hoa trong công viên là việc bị cấm.", hint2: "Không được phép = mustn't.", exp: "Dùng mustn't để chỉ điều bị cấm." },
+      { id: "m4", topic: "Unit 2 - Giới từ", q: "There is a soft carpet _______ the floor in my living room.", opts: ["in", "on", "under", "behind"], ans: 1, hint1: "Thảm nằm ở đâu trên sàn nhà?", hint2: "Bề mặt phẳng dùng 'on'.", exp: "Dùng 'on the floor' (trên sàn nhà)." },
+      { id: "m5", topic: "Unit 6 - Lượng từ", q: "Are there _______ eggs left in the fridge?", opts: ["a little", "much", "any", "some"], ans: 2, hint1: "Đây là câu hỏi (có dấu '?').", hint2: "Câu hỏi dùng 'any'.", exp: "Dùng 'any' trong câu hỏi và phủ định." },
+      { id: "m6", topic: "Unit 6 - Từ vựng", q: "People often decorate their houses with _______ blossoms in the North at Tet.", opts: ["apricot", "peach", "lotus", "rose"], ans: 1, hint1: "Ở miền Bắc (in the North) ngày Tết có hoa gì?", hint2: "Hoa đào = peach blossom.", exp: "Miền Bắc chơi hoa đào (peach blossom), miền Nam chơi hoa mai (apricot blossom)." },
+      { id: "m7", topic: "Unit 3 - Từ vựng", q: "Khoa is very _______. He always finishes all his homework before playing games.", opts: ["lazy", "talkative", "hard-working", "funny"], ans: 2, hint1: "Cậu ấy luôn làm xong bài tập trước khi chơi.", hint2: "Chăm chỉ = hard-working.", exp: "hard-working = chăm chỉ." },
+      { id: "m8", topic: "Unit 4 - So sánh hơn", q: "A villa is usually _______ than an apartment.", opts: ["larger", "more large", "largest", "as large"], ans: 0, hint1: "Có 'than' → so sánh hơn.", hint2: "'large' là tính từ ngắn.", exp: "large → larger (lớn hơn)." },
+      { id: "m9", topic: "Unit 2 - Giới từ", q: "The art gallery is _______ the museum and the post office.", opts: ["next", "between", "in front", "opposite"], ans: 1, hint1: "Có 'and' nối 2 địa điểm.", hint2: "Ở giữa A and B là between.", exp: "Cấu trúc 'between A and B'." },
+      { id: "m10", topic: "Unit 5 - Must/Mustn't", q: "Visitors _______ follow the safety rules when climbing the mountain.", opts: ["must", "mustn't", "shouldn't", "can't"], ans: 0, hint1: "Tuân theo quy tắc an toàn là điều bắt buộc.", hint2: "Phải làm = must.", exp: "Dùng 'must' cho quy định bắt buộc." },
+      { id: "m11", topic: "Giao tiếp - Chỉ đường", q: "A: \"Excuse me, where is the nearest railway station?\" — B: \"_______\"", opts: ["It is very modern.", "Go straight ahead and take the first turning on the left.", "I often travel by train.", "The train arrives at 8 AM."], ans: 1, hint1: "Người A đang hỏi đường (where is...).", hint2: "Chọn câu chỉ đường (Go straight ahead...).", exp: "Câu hỏi đường phải trả lời bằng lời chỉ đường." },
+      { id: "m12", topic: "Đồng nghĩa", q: "My brother is very <u>smart</u>. (Từ gần nghĩa nhất)", opts: ["clever", "shy", "active", "caring"], ans: 0, hint1: "smart = thông minh.", hint2: "clever cũng nghĩa là thông minh.", exp: "smart = clever (thông minh)." },
+      { id: "m13", topic: "Đồng nghĩa", q: "Life in the mountains is very <u>quiet</u>. (Từ gần nghĩa nhất)", opts: ["noisy", "peaceful", "busy", "polluted"], ans: 1, hint1: "quiet = yên tĩnh.", hint2: "peaceful = yên bình.", exp: "quiet gần nghĩa với peaceful." },
+      { id: "m14", topic: "Trái nghĩa", q: "The alleys in the old town are very <u>narrow</u>. (Từ trái nghĩa)", opts: ["small", "wide", "historic", "clean"], ans: 1, hint1: "narrow = chật hẹp.", hint2: "Trái nghĩa với hẹp là rộng (wide).", exp: "narrow (hẹp) >< wide (rộng)." },
+      { id: "m15", topic: "Trái nghĩa", q: "This shopping centre is very <u>modern</u>. (Từ trái nghĩa)", opts: ["new", "historic", "convenient", "spacious"], ans: 1, hint1: "modern = hiện đại.", hint2: "Trái nghĩa với hiện đại là cổ kính (historic).", exp: "modern (hiện đại) >< historic (cổ kính)." }
+    ];
+
+    // NGÂN HÀNG BỔ SUNG: 48 câu theo đúng trọng tâm Unit 1–6 Global Success
+    const EXTRA_MCQ_BANK = [
+      // UNIT 1 - MY NEW SCHOOL
+      {id:"x101",topic:"Unit 1 - Từ vựng",q:"We have English, Maths and _______ on Monday.",opts:["subjects","bedrooms","buildings","villages"],ans:0,hint1:"Đây là những môn học ở trường.",hint2:"Từ chung chỉ môn học là subject.",exp:"subjects = các môn học."},
+      {id:"x102",topic:"Unit 1 - Từ vựng",q:"Students often do experiments in the _______ lesson.",opts:["History","Science","Music","Art"],ans:1,hint1:"Môn học có thí nghiệm.",hint2:"Science nghĩa là Khoa học.",exp:"Science = môn Khoa học; học sinh làm thí nghiệm trong giờ Science."},
+      {id:"x103",topic:"Unit 1 - Hiện tại đơn",q:"My brother _______ to school at 7 a.m. every day.",opts:["go","goes","going","is go"],ans:1,hint1:"Every day diễn tả thói quen.",hint2:"My brother là một người: he.",exp:"Hiện tại đơn với chủ ngữ số ít: go → goes."},
+      {id:"x104",topic:"Unit 1 - Hiện tại đơn",q:"They _______ football after school.",opts:["plays","playing","play","are play"],ans:2,hint1:"They là chủ ngữ số nhiều.",hint2:"Hiện tại đơn: They + động từ nguyên mẫu.",exp:"Với they, động từ giữ nguyên: play."},
+      {id:"x105",topic:"Unit 1 - Hiện tại đơn",q:"______ your school have a library?",opts:["Do","Does","Is","Are"],ans:1,hint1:"Your school là một trường học, số ít.",hint2:"Câu hỏi hiện tại đơn với chủ ngữ số ít dùng Does.",exp:"Does + chủ ngữ số ít + V nguyên mẫu?"},
+      {id:"x106",topic:"Unit 1 - Từ vựng",q:"We use a _______ to draw circles in Maths.",opts:["calculator","compass","rubber","ruler"],ans:1,hint1:"Dụng cụ này giúp vẽ hình tròn.",hint2:"compass = com-pa.",exp:"A compass là com-pa, dùng để vẽ đường tròn."},
+      {id:"x107",topic:"Unit 1 - Hiện tại đơn",q:"Lan _______ TV in the evening. She reads books.",opts:["don't watch","doesn't watch","isn't watch","not watches"],ans:1,hint1:"Lan là chủ ngữ số ít; câu phủ định.",hint2:"doesn't + động từ nguyên mẫu.",exp:"Lan doesn't watch TV. Sau doesn't dùng watch, không thêm -es."},
+      {id:"x108",topic:"Unit 1 - Giao tiếp",q:"A: What is your favourite subject? B: _______",opts:["It is on the desk.","I like English.","At seven o'clock.","She is my teacher."],ans:1,hint1:"Câu hỏi hỏi môn học yêu thích.",hint2:"Trả lời bằng tên môn học.",exp:"I like English = Tớ thích môn tiếng Anh."},
+      // UNIT 2 - MY HOUSE
+      {id:"x201",topic:"Unit 2 - There is/There are",q:"There _______ a big sofa in the living room.",opts:["are","am","is","be"],ans:2,hint1:"a big sofa là một đồ vật.",hint2:"Danh từ số ít dùng There is.",exp:"There is + danh từ số ít: There is a sofa."},
+      {id:"x202",topic:"Unit 2 - There is/There are",q:"There _______ two bedrooms in my house.",opts:["is","are","am","has"],ans:1,hint1:"two bedrooms là số nhiều.",hint2:"Danh từ số nhiều dùng There are.",exp:"There are + danh từ số nhiều."},
+      {id:"x203",topic:"Unit 2 - Giới từ",q:"The cat is _______ the table. You can see it below the table.",opts:["on","under","between","behind"],ans:1,hint1:"Below nghĩa là ở phía dưới.",hint2:"under = ở dưới.",exp:"under the table = ở dưới cái bàn."},
+      {id:"x204",topic:"Unit 2 - Giới từ",q:"The picture is _______ the wall.",opts:["in","on","under","between"],ans:1,hint1:"Bức tranh được treo trên bề mặt tường.",hint2:"Dùng on với bề mặt.",exp:"on the wall = trên tường."},
+      {id:"x205",topic:"Unit 2 - Từ vựng",q:"We cook meals in the _______.",opts:["bedroom","bathroom","kitchen","attic"],ans:2,hint1:"Đây là nơi nấu ăn.",hint2:"kitchen = nhà bếp.",exp:"We cook meals in the kitchen."},
+      {id:"x206",topic:"Unit 2 - There is/There are",q:"_______ any chairs in the kitchen?",opts:["Is there","Are there","There is","There are"],ans:1,hint1:"any chairs là danh từ số nhiều.",hint2:"Câu hỏi số nhiều: Are there ...?",exp:"Are there any chairs...? = Có chiếc ghế nào không?"},
+      {id:"x207",topic:"Unit 2 - Giới từ",q:"My school bag is _______ the desk and the chair.",opts:["between","in","on","opposite"],ans:0,hint1:"Có hai đồ vật được nối bằng and.",hint2:"between A and B = ở giữa A và B.",exp:"Dùng between the desk and the chair."},
+      {id:"x208",topic:"Unit 2 - Từ vựng",q:"A _______ is a room just below the roof of a house.",opts:["hall","attic","sink","garage"],ans:1,hint1:"Phòng này nằm ngay dưới mái nhà.",hint2:"attic = gác mái.",exp:"Attic là gác mái."},
+      // UNIT 3 - MY FRIENDS
+      {id:"x301",topic:"Unit 3 - Have/has",q:"Mai _______ long black hair.",opts:["have","has","is","are"],ans:1,hint1:"Mai là một người.",hint2:"He/She/It + has.",exp:"Mai has long black hair."},
+      {id:"x302",topic:"Unit 3 - Have/has",q:"My friends _______ big eyes.",opts:["has","is","have","are"],ans:2,hint1:"My friends là nhiều người.",hint2:"I/You/We/They + have.",exp:"My friends have big eyes."},
+      {id:"x303",topic:"Unit 3 - Từ vựng",q:"A person who likes talking a lot is _______.",opts:["shy","talkative","quiet","kind"],ans:1,hint1:"Likes talking a lot = thích nói nhiều.",hint2:"talkative = nói nhiều, hoạt ngôn.",exp:"talkative nghĩa là nói nhiều, thích trò chuyện."},
+      {id:"x304",topic:"Unit 3 - Từ vựng",q:"A _______ friend always helps other people.",opts:["helpful","lazy","rude","boring"],ans:0,hint1:"Always helps = luôn giúp đỡ.",hint2:"helpful = hay giúp đỡ.",exp:"A helpful friend là người bạn hay giúp đỡ."},
+      {id:"x305",topic:"Unit 3 - Tính từ",q:"Choose the word about appearance.",opts:["clever","friendly","curly","kind"],ans:2,hint1:"Appearance là ngoại hình.",hint2:"curly mô tả kiểu tóc.",exp:"curly hair = tóc xoăn; các từ còn lại chủ yếu mô tả tính cách/trí tuệ."},
+      {id:"x306",topic:"Unit 3 - Have/has",q:"Nam and Minh _______ short hair.",opts:["has","have","is","am"],ans:1,hint1:"Có hai bạn Nam và Minh.",hint2:"Chủ ngữ số nhiều dùng have.",exp:"Nam and Minh have short hair."},
+      {id:"x307",topic:"Unit 3 - Từ vựng",q:"The opposite of 'hard-working' is _______.",opts:["active","lazy","careful","clever"],ans:1,hint1:"hard-working = chăm chỉ.",hint2:"Trái nghĩa là lười biếng.",exp:"lazy = lười biếng, trái nghĩa với hard-working."},
+      {id:"x308",topic:"Unit 3 - Giao tiếp",q:"A: What does your best friend look like? B: _______",opts:["He is helpful.","He is tall and has short hair.","He likes Maths.","He is in class 6A."],ans:1,hint1:"Look like hỏi về ngoại hình.",hint2:"Chọn câu miêu tả chiều cao và tóc.",exp:"He is tall and has short hair mô tả ngoại hình."},
+      // UNIT 4 - MY NEIGHBOURHOOD
+      {id:"x401",topic:"Unit 4 - So sánh hơn",q:"This street is _______ than that one.",opts:["narrow","narrower","narrowest","more narrowest"],ans:1,hint1:"Than là dấu hiệu so sánh hơn.",hint2:"narrow là tính từ ngắn: thêm -er.",exp:"narrow → narrower than."},
+      {id:"x402",topic:"Unit 4 - So sánh hơn",q:"A city is usually _______ than a village.",opts:["noisy","noisier","noisiest","more noisyest"],ans:1,hint1:"Cần dạng so sánh hơn.",hint2:"noisy đổi y thành i rồi thêm -er.",exp:"noisy → noisier than."},
+      {id:"x403",topic:"Unit 4 - So sánh hơn",q:"This shop is _______ than the supermarket. (expensive)",opts:["expensiver","most expensive","more expensive","the more expensive"],ans:2,hint1:"expensive là tính từ dài.",hint2:"Tính từ dài: more + adjective + than.",exp:"more expensive than = đắt hơn."},
+      {id:"x404",topic:"Unit 4 - Từ vựng",q:"You can buy medicine at the _______.",opts:["theatre","chemist's","bakery","stadium"],ans:1,hint1:"Nơi bán thuốc.",hint2:"chemist's = hiệu thuốc.",exp:"A chemist's là hiệu thuốc."},
+      {id:"x405",topic:"Unit 4 - Từ vựng",q:"A place where you can see films is a _______.",opts:["cinema","museum","temple","square"],ans:0,hint1:"See films = xem phim.",hint2:"cinema = rạp chiếu phim.",exp:"Cinema là rạp chiếu phim."},
+      {id:"x406",topic:"Unit 4 - So sánh hơn",q:"The blue building is _______ than the yellow one. (tall)",opts:["taller","more tall","tallest","the taller"],ans:0,hint1:"Tall là tính từ ngắn.",hint2:"Thêm -er vào tall.",exp:"tall → taller than."},
+      {id:"x407",topic:"Unit 4 - Giao tiếp",q:"A: Excuse me, where is the post office? B: _______",opts:["It's very old.","Go straight and turn left.","I like letters.","At half past six."],ans:1,hint1:"Where is...? hỏi đường.",hint2:"Chọn câu hướng dẫn đường đi.",exp:"Go straight and turn left là lời chỉ đường."},
+      {id:"x408",topic:"Unit 4 - So sánh hơn",q:"My neighbourhood is _______ than yours. (peaceful)",opts:["peacefuler","more peaceful","most peaceful","peacefuller"],ans:1,hint1:"peaceful là tính từ dài.",hint2:"Dùng more trước tính từ dài.",exp:"more peaceful than = yên bình hơn."},
+      // UNIT 5 - NATURAL WONDERS OF VIET NAM
+      {id:"x501",topic:"Unit 5 - Must/Mustn't",q:"You _______ throw rubbish into the sea. It is bad for nature.",opts:["must","mustn't","can","are"],ans:1,hint1:"Không được xả rác xuống biển.",hint2:"Cấm làm việc gì: mustn't.",exp:"mustn't = không được phép, dùng cho điều bị cấm."},
+      {id:"x502",topic:"Unit 5 - Must/Mustn't",q:"Visitors _______ follow the guide in the cave.",opts:["must","mustn't","aren't","doesn't"],ans:0,hint1:"Đây là quy định an toàn.",hint2:"Phải làm: must.",exp:"must = phải, diễn tả sự bắt buộc."},
+      {id:"x503",topic:"Unit 5 - Từ vựng",q:"A very high natural area of rock is a _______.",opts:["waterfall","mountain","island","lake"],ans:1,hint1:"Địa hình cao, nhô lên trên mặt đất.",hint2:"mountain = núi.",exp:"Mountain nghĩa là núi."},
+      {id:"x504",topic:"Unit 5 - Từ vựng",q:"Ha Long Bay is famous for its beautiful _______.",opts:["limestone islands","traffic lights","shopping malls","classrooms"],ans:0,hint1:"Vịnh Hạ Long có nhiều đảo đá.",hint2:"limestone islands = đảo đá vôi.",exp:"Ha Long Bay nổi tiếng với các đảo đá vôi."},
+      {id:"x505",topic:"Unit 5 - Must/Mustn't",q:"You _______ swim here. It is dangerous.",opts:["must","mustn't","should","are"],ans:1,hint1:"Bơi ở đây nguy hiểm.",hint2:"Điều bị cấm: mustn't.",exp:"You mustn't swim here = Bạn không được bơi ở đây."},
+      {id:"x506",topic:"Unit 5 - Từ vựng",q:"A place with many trees and wild animals is a _______.",opts:["forest","desert","beach","building"],ans:0,hint1:"Nơi có nhiều cây.",hint2:"forest = rừng.",exp:"Forest là khu rừng."},
+      {id:"x507",topic:"Unit 5 - Must/Mustn't",q:"We _______ take photos here. The sign says 'No photos'.",opts:["must","mustn't","should","can"],ans:1,hint1:"Biển báo ghi không chụp ảnh.",hint2:"Không được phép = mustn't.",exp:"Biển 'No photos' nghĩa là không được chụp ảnh."},
+      {id:"x508",topic:"Unit 5 - Từ vựng",q:"A _______ is a place where water falls from a high place.",opts:["cave","waterfall","island","valley"],ans:1,hint1:"Nước đổ từ trên cao xuống.",hint2:"waterfall = thác nước.",exp:"Waterfall nghĩa là thác nước."},
+      // UNIT 6 - OUR TET HOLIDAY
+      {id:"x601",topic:"Unit 6 - Should/Shouldn't",q:"You _______ say 'Happy New Year' to your family at Tet.",opts:["should","shouldn't","mustn't","aren't"],ans:0,hint1:"Đây là lời khuyên/việc tốt nên làm.",hint2:"Nên làm: should.",exp:"should = nên; dùng để đưa ra lời khuyên."},
+      {id:"x602",topic:"Unit 6 - Should/Shouldn't",q:"Children _______ eat too much candy. It is not good for them.",opts:["should","shouldn't","must","are"],ans:1,hint1:"Ăn quá nhiều kẹo không tốt.",hint2:"Không nên: shouldn't.",exp:"shouldn't = không nên."},
+      {id:"x603",topic:"Unit 6 - Some/Any",q:"There are _______ flowers in the living room.",opts:["any","some","much","a"],ans:1,hint1:"Đây là câu khẳng định.",hint2:"Câu khẳng định thường dùng some.",exp:"some flowers = một vài bông hoa."},
+      {id:"x604",topic:"Unit 6 - Some/Any",q:"There isn't _______ milk in the fridge.",opts:["some","any","many","a few"],ans:1,hint1:"Câu phủ định.",hint2:"Câu phủ định thường dùng any.",exp:"There isn't any milk = Không có chút sữa nào."},
+      {id:"x605",topic:"Unit 6 - Từ vựng",q:"People often visit their _______ at Tet.",opts:["relatives","classrooms","neighbours' shops","teachers' rooms"],ans:0,hint1:"Những người trong gia đình, họ hàng.",hint2:"relatives = họ hàng.",exp:"visit relatives = thăm họ hàng."},
+      {id:"x606",topic:"Unit 6 - Từ vựng",q:"We clean and _______ our house before Tet.",opts:["decorate","climb","cross","collect"],ans:0,hint1:"Dọn dẹp và làm đẹp nhà cửa.",hint2:"decorate = trang trí.",exp:"clean and decorate the house = dọn dẹp và trang trí nhà."},
+      {id:"x607",topic:"Unit 6 - Should/Shouldn't",q:"You _______ make a lot of noise at night. People are sleeping.",opts:["should","shouldn't","must","can"],ans:1,hint1:"Làm ồn khi mọi người ngủ là không nên.",hint2:"Lời khuyên phủ định: shouldn't.",exp:"shouldn't make noise = không nên làm ồn."},
+      {id:"x608",topic:"Unit 6 - Some/Any",q:"Are there _______ oranges on the table?",opts:["some","any","much","a little"],ans:1,hint1:"Đây là câu hỏi.",hint2:"Câu hỏi thường dùng any.",exp:"Are there any oranges...? là câu hỏi với any."}
+    ];
+    MCQ_BANK.push(...EXTRA_MCQ_BANK);
+
+    const READING_PASSAGES = [
+      {
+        id: "r1",
+        title: "Passage 1: Mid-Autumn Festival (Tết Trung Thu)",
+        text: "Mid-Autumn Festival is one of the happiest festivals for children in Viet Nam. Before the festival, parents buy colourful lanterns and mooncakes (1) _______ their children. On the full moon night, children (2) _______ around the neighbourhood with their bright lanterns and sing traditional songs. They also (3) _______ lion dances and eat delicious mooncakes under the moonlight. It is a joyful occasion for (4) _______ to spend time together. Everyone enjoys the warm and (5) _______ atmosphere of the festival.",
+        questions: [
+          { id: "r1_1", q: "(1) Chọn từ đúng:", opts: ["for", "of", "with", "at"], ans: 0, exp: "buy something FOR someone = mua cái gì cho ai." },
+          { id: "r1_2", q: "(2) Chọn từ đúng:", opts: ["walking", "walk", "walks", "is walking"], ans: 1, exp: "Sự thật/thói quen + 'children' (số nhiều) → walk." },
+          { id: "r1_3", q: "(3) Chọn từ đúng:", opts: ["watch", "make", "cook", "draw"], ans: 0, exp: "watch lion dances = xem múa lân." },
+          { id: "r1_4", q: "(4) Chọn từ đúng:", opts: ["neighbours", "strangers", "families", "drivers"], ans: 2, exp: "Tết Trung thu là dịp để gia đình (families) sum họp." },
+          { id: "r1_5", q: "(5) Chọn từ đúng:", opts: ["sad", "boring", "noisy", "festive"], ans: 3, exp: "festive atmosphere = bầu không khí lễ hội." }
+        ]
+      },
+      {
+        id: "r2",
+        title: "Passage 2: New Year's Eve in Sydney",
+        text: "New Year's Eve in Sydney, Australia is famous around the world. Every year on December 31st, thousands of people gather (1) _______ the harbour to celebrate the coming year. Families and friends bring picnic blankets and food to enjoy while waiting for midnight. At 12 o'clock, people (2) _______ the spectacular fireworks display over the Sydney Harbour Bridge. Everyone feels excited and they (3) _______ each other a Happy New Year. People also hope for health, peace, and (4) _______ in the new year. It is an unforgettable night for both locals and tourists to (5) _______ together and welcome a fresh start.",
+        questions: [
+          { id: "r2_1", q: "(1) Chọn từ đúng:", opts: ["near", "on", "under", "between"], ans: 0, exp: "gather near the harbour = tụ tập gần bến cảng." },
+          { id: "r2_2", q: "(2) Chọn từ đúng:", opts: ["watches", "watching", "watch", "watched"], ans: 2, exp: "'people' là số nhiều, thì hiện tại đơn → watch." },
+          { id: "r2_3", q: "(3) Chọn từ đúng:", opts: ["wish", "wishes", "wishing", "wished"], ans: 0, exp: "wish each other a Happy New Year (they → wish)." },
+          { id: "r2_4", q: "(4) Chọn từ đúng:", opts: ["succeed", "success", "successful", "successfully"], ans: 1, exp: "Cần danh từ đi cùng health, peace → success (sự thành công)." },
+          { id: "r2_5", q: "(5) Chọn từ đúng:", opts: ["come", "comes", "coming", "came"], ans: 0, exp: "to + V nguyên mẫu → to come." }
+        ]
+      },
+      {
+        id: "r3",
+        title: "Passage 3: Son Doong Cave (Hang Sơn Đoòng)",
+        text: "Son Doong Cave is the largest natural cave in the world. It is located in Phong Nha - Ke Bang National Park in Quang Binh Province, central Viet Nam. The cave was first found by a local man named Ho Khanh in 1991, and it was explored by British cave experts in 2009. Son Doong is nearly 9 kilometres long, and some parts are over 200 metres high and 150 metres wide—big enough to fit a whole city block with skyscrapers inside. Inside the cave, there is a fast-flowing underground river and even its own jungle, called the \"Garden of Edam\", where sunlight shines through collapsed ceilings. The weather inside the cave is <b>unique</b>, creating its own clouds and mist. Nowadays, only a limited number of tourists can visit Son Doong Cave each year to protect its fragile environment. Visitors must be in excellent health and join a guided expedition that takes several days of trekking through dense forests and crossing rivers.",
+        questions: [
+          { id: "r3_1", q: "1. Where is Son Doong Cave located?", opts: ["In northern Viet Nam", "In Phong Nha - Ke Bang National Park", "Near Ha Long Bay", "In the centre of Dong Hoi City"], ans: 1, exp: "Đoạn 1 ghi rõ: 'located in Phong Nha - Ke Bang National Park'." },
+          { id: "r3_2", q: "2. When did British experts explore Son Doong Cave?", opts: ["In 1991", "In 2000", "In 2009", "In 2016"], ans: 2, exp: "1991 là năm phát hiện, 2009 là năm chuyên gia Anh thám hiểm." },
+          { id: "r3_3", q: "3. Why is the jungle inside Son Doong Cave able to grow?", opts: ["Because tourists plant trees there every year.", "Because sunlight enters through collapsed parts of the cave ceiling.", "Because there is no river inside the cave.", "Because the weather outside is always rainy."], ans: 1, exp: "'where sunlight shines through collapsed ceilings'." },
+          { id: "r3_4", q: "4. The word \"unique\" is closest in meaning to _______.", opts: ["very common", "special and unusual", "extremely hot", "easy to find"], ans: 1, exp: "unique = độc đáo = special and unusual." },
+          { id: "r3_5", q: "5. Which statement is NOT TRUE?", opts: ["Son Doong Cave is about 9 km long.", "There is an underground river inside.", "Millions of tourists can freely visit the cave every month.", "Visitors need to be very fit."], ans: 2, exp: "Bài viết ghi 'only a limited number of tourists' (chỉ giới hạn số lượng), không phải hàng triệu." }
+        ]
+      },
+      {
+        id: "r4",
+        title: "Passage 4: Ha Long Bay (Vịnh Hạ Long)",
+        text: "Ha Long Bay is one of the most famous natural wonders in Viet Nam and the world. It is situated in Quang Ninh Province in the northeast of the country. The bay features around 1,600 limestone islands and islets of various shapes and sizes rising from the emerald green waters of the Gulf of Tonkin. UNESCO recognized Ha Long Bay as a World Natural Heritage Site in 1994. In the past, fishermen lived on floating villages on the bay and travelled mainly by small wooden rowing boats. Life on the water was peaceful, though storms could sometimes make fishing difficult. Today, Ha Long Bay welcomes millions of domestic and international visitors each year. Tourists can take overnight cruises to admire the breathtaking scenery, explore <b>magnificent</b> caves like Sung Sot Cave, and go kayaking around quiet lagoons. To keep the bay clean and preserve its natural beauty, visitors are reminded not to throw plastic waste into the sea.",
+        questions: [
+          { id: "r4_1", q: "1. Where is Ha Long Bay situated?", opts: ["In Quang Binh Province", "In Quang Ninh Province", "In the south of Viet Nam", "Near Phong Nha National Park"], ans: 1, exp: "Câu 2 đoạn 1: 'situated in Quang Ninh Province'." },
+          { id: "r4_2", q: "2. How many limestone islands and islets are there in Ha Long Bay?", opts: ["About 1,994", "About 1,600", "About 600", "About 200"], ans: 1, exp: "'around 1,600 limestone islands and islets'." },
+          { id: "r4_3", q: "3. What can tourists do when visiting Ha Long Bay today?", opts: ["Build floating houses", "Go kayaking and explore caves", "Drive cars across islands", "Throw plastic bottles into the lagoons"], ans: 1, exp: "'explore magnificent caves... and go kayaking'." },
+          { id: "r4_4", q: "4. The word \"magnificent\" is closest in meaning to _______.", opts: ["very small", "extremely beautiful", "quite boring", "very dangerous"], ans: 1, exp: "magnificent = tráng lệ, cực kỳ đẹp = extremely beautiful." }
+        ]
+      }
+    ];
+
+    const WRITING_TASKS = [
+      {
+        section: "A. Chia động từ trong ngoặc",
+        items: [
+          { id: "wa1", prompt: "1. My mother always _______ (drink) a cup of tea in the morning.", ans: "drinks", hint: "Có 'always' → hiện tại đơn. 'My mother' số ít → thêm -s." },
+          { id: "wa2", prompt: "2. Look! The children _______ (run) after their dog in the park.", ans: "are running", hint: "Có 'Look!' → hiện tại tiếp diễn. 'The children' số nhiều → are + running." },
+          { id: "wa3", prompt: "3. Hung _______ (not go) to the library on Saturdays.", ans: "doesn't go", hint: "Thói quen phủ định với 'Hung' → doesn't go (hoặc does not go)." },
+          { id: "wa4", prompt: "4. Listen! Someone _______ (play) the piano in the music room.", ans: "is playing", hint: "Có 'Listen!' → hiện tại tiếp diễn. 'Someone' số ít → is playing." }
+        ]
+      },
+      {
+        section: "B. Sắp xếp từ thành câu hoàn chỉnh",
+        items: [
+          { id: "wb1", prompt: "1. has / oval face. / hair and / My cousin / curly / an /", ans: "My cousin has curly hair and an oval face.", hint: "Chủ ngữ: My cousin + has + curly hair + and + an oval face." },
+          { id: "wb2", prompt: "2. than / living in / more peaceful / Living in / a village is / a town.", ans: "Living in a village is more peaceful than living in a town.", hint: "So sánh hơn: Living in a village is more peaceful than..." },
+          { id: "wb3", prompt: "3. pick / flowers / You / must not / in / the school garden. /", ans: "You must not pick flowers in the school garden.", hint: "Chủ ngữ You + must not + động từ pick..." },
+          { id: "wb4", prompt: "4. eyes / He / black / big / and / has / short straight hair / .", ans: "He has big black eyes and short straight hair.", hint: "He has + big black eyes + and + short straight hair." },
+          { id: "wb5", prompt: "5. must not / You / in the museum. / take / photos /", ans: "You must not take photos in the museum.", hint: "You must not take photos + in the museum." }
+        ]
+      },
+      {
+        section: "C. Hoàn thành câu từ gợi ý",
+        items: [
+          { id: "wc1", prompt: "1. Mai / often / read / comic books / with / her brother / in the living room.", ans: "Mai often reads comic books with her brother in the living room.", hint: "Có 'often' và 'Mai' → read thêm s thành reads." },
+          { id: "wc2", prompt: "2. Phu Quoc Island / be / large / than / Con Dao Island.", ans: "Phu Quoc Island is larger than Con Dao Island.", hint: "So sánh hơn của large → is larger than." },
+          { id: "wc3", prompt: "3. We / must / keep / our classroom / clean / every day.", ans: "We must keep our classroom clean every day.", hint: "Sau must giữ nguyên động từ keep." },
+          { id: "wc4", prompt: "4. There / be / not / many / cars / this village / now.", ans: "There are not many cars in this village now.", hint: "'cars' số nhiều → There are not many cars..." },
+          { id: "wc5", prompt: "5. Da Lat / be / cool / than / Nha Trang.", ans: "Da Lat is cooler than Nha Trang.", hint: "So sánh hơn của cool → is cooler than." }
+        ]
+      },
+      {
+        section: "D. Viết lại câu sao cho nghĩa không đổi",
+        items: [
+          { id: "wd1", prompt: "1. The yellow bag is heavier than the black bag. → The black bag is _______", ans: "The black bag is lighter than the yellow bag.", hint: "Ngược với 'heavier than' là 'lighter than'." },
+          { id: "wd2", prompt: "2. The cinema is to the left of the bank and to the right of the café. → The cinema is between _______", ans: "The cinema is between the bank and the café.", hint: "Dùng cấu trúc: between the bank and the café." },
+          { id: "wd3", prompt: "3. It is necessary for you to bring a warm coat. → You must _______", ans: "You must bring a warm coat.", hint: "It is necessary... = You must + V nguyên mẫu." },
+          { id: "wd4", prompt: "4. My house has four bedrooms and two modern bathrooms. → There are _______", ans: "There are four bedrooms and two modern bathrooms in my house.", hint: "Đổi 'has' thành 'There are ... in my house'." }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       QUẢN LÝ TRẠNG THÁI (STATE & LOCALSTORAGE)
+       ===================================================================== */
+    const STORAGE_KEY = "eng6_hk1_2026_state_v1";
+
+    const DEFAULT_STATE = {
+      xp: 0,
+      streak: 1,
+      lastVisit: new Date().toDateString(),
+      vocabStatus: {}, // id: 'unseen' | 'learning' | 'mastered' | 'review'
+      grammarAssess: {}, // gId: 'not' | 'partial' | 'understood'
+      wrongQueue: [], // [{ id, topic, q, opts, ans, exp, correctStreak }]
+      notes: [
+        { id: "n1", cat: "Ngữ pháp", text: "Hiện tại tiếp diễn luôn có dấu hiệu: now, at the moment, Look!, Listen!" },
+        { id: "n2", cat: "Mẹo làm bài", text: "Thấy 'than' → so sánh hơn. Thấy 'A and B' → between." }
+      ],
+      stats: { practiced: 0, correct: 0 },
+      studySeconds: 0,
+      examHistory: []
+    };
+
+    let state = loadState();
+    let currentTab = "home";
+    let timerInterval = null;
+    let pomoSeconds = 25 * 60;
+    let pomoMode = "study"; // 'study' | 'break'
+    let pomoRunning = false;
+    let stopwatchSec = 0;
+    let stopwatchRunning = false;
+    let swInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return { ...structuredClone(DEFAULT_STATE), ...parsed };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateSidebarStats();
+    }
+
+    function showToast(msg, icon = "✨") {
+      const t = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      document.getElementById("toastIcon").textContent = icon;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 2800);
+    }
+
+    function openConfirm(title, body, onConfirm) {
+      const overlay = document.getElementById("modalOverlay");
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").textContent = body;
+      overlay.classList.remove("hidden");
+      overlay.classList.add("flex");
+      const btnOk = document.getElementById("modalConfirm");
+      const btnNo = document.getElementById("modalCancel");
+      const close = () => {
+        overlay.classList.add("hidden");
+        overlay.classList.remove("flex");
+      };
+      btnNo.onclick = close;
+      btnOk.onclick = () => { close(); onConfirm(); };
+    }
+
+    function recordAnswer(item, isCorrect) {
+      state.stats.practiced++;
+      if (isCorrect) {
+        state.stats.correct++;
+        state.xp += 10;
+      } else {
+        // Lưu vào danh sách câu sai
+        const exists = state.wrongQueue.find(x => x.id === item.id);
+        if (!exists) {
+          state.wrongQueue.push({
+            id: item.id,
+            topic: item.topic || "Tổng hợp",
+            q: item.q,
+            opts: item.opts,
+            ans: item.ans,
+            exp: item.exp,
+            correctStreak: 0
+          });
+        } else {
+          exists.correctStreak = 0;
+        }
+      }
+      saveState();
+    }
+
+    function updateSidebarStats() {
+      const masteredCount = Object.values(state.vocabStatus).filter(v => v === "mastered").length;
+      const gDone = Object.values(state.grammarAssess).filter(v => v === "understood").length;
+      const pct = Math.min(100, Math.round(((masteredCount / ALL_WORDS.length) * 50) + ((gDone / GRAMMAR_LESSONS.length) * 30) + (Math.min(state.stats.practiced, 50) / 50 * 20)));
+      document.getElementById("sideXp").textContent = state.xp;
+      document.getElementById("sideStreak").textContent = state.streak;
+      document.getElementById("sideProgressBar").style.width = `${Math.max(5, pct)}%`;
+      document.getElementById("sideProgressPct").textContent = `${pct}%`;
+
+      const badge = document.getElementById("wrongBadge");
+      if (state.wrongQueue.length > 0) {
+        badge.textContent = state.wrongQueue.length;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, "0");
+      const s = (sec % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    /* =====================================================================
+       ĐIỀU HƯỚNG TAB
+       ===================================================================== */
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      if (window.innerWidth < 768) {
+        document.getElementById("sidebar").classList.add("hidden");
+      }
+      renderTab();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("mainNav").addEventListener("click", e => {
+      const btn = e.target.closest("[data-tab]");
+      if (btn) switchTab(btn.dataset.tab);
+    });
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("hidden");
+    });
+
+    function renderTab() {
+      const root = document.getElementById("appContent");
+      root.className = "fade-in";
+      if (currentTab === "home") renderHome(root);
+      else if (currentTab === "vocab") renderVocab(root);
+      else if (currentTab === "grammar") renderGrammar(root);
+      else if (currentTab === "pronun") renderPronun(root);
+      else if (currentTab === "practice") renderPractice(root);
+      else if (currentTab === "exam") renderExam(root);
+      else if (currentTab === "notebook") renderNotebook(root);
+      else if (currentTab === "timer") renderTimer(root);
+    }
+
+    /* =====================================================================
+       1. TRANG CHỦ & TỔNG QUAN TIẾN ĐỘ
+       ===================================================================== */
+    function renderHome(root) {
+      const mastered = Object.values(state.vocabStatus).filter(v => v === "mastered").length;
+      const gDone = Object.values(state.grammarAssess).filter(v => v === "understood").length;
+      const acc = state.stats.practiced > 0 ? Math.round((state.stats.correct / state.stats.practiced) * 100) : 0;
+      const studyMin = Math.floor(state.studySeconds / 60);
+
+      root.innerHTML = `
+        <div class="relative overflow-hidden bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 text-white rounded-3xl p-6 md:p-8 shadow-xl mb-6">
+          <div class="absolute -right-6 -top-8 text-8xl opacity-20" aria-hidden="true">📚</div>
+          <div class="absolute right-24 bottom-1 text-5xl opacity-20" aria-hidden="true">⭐</div>
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="inline-block bg-white/20 text-xs font-bold px-3 py-1 rounded-full mb-2">Đề cương Cuối Học Kì I • Năm học 2026–2027</span>
+              <h2 class="text-2xl md:text-3xl font-extrabold mb-2">Chào em! Hôm nay mình ôn nhẹ nhàng nhé 🌱</h2>
+              <p class="text-blue-100 text-sm md:text-base max-w-2xl">Không cần học vội đâu. Mỗi ngày chỉ cần nắm chắc một ít từ vựng và 1 công thức ngữ pháp là điểm thi sẽ tăng rõ rệt!</p>
+            </div>
+            <button onclick="switchTab('grammar')" class="shrink-0 bg-white text-blue-700 hover:bg-blue-50 font-bold px-5 py-3 rounded-2xl shadow transition text-sm">
+              Bắt đầu học ngay →
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 mb-1">📚 Từ vựng đã nhớ</div>
+            <div class="text-2xl font-extrabold text-blue-600">${mastered} <span class="text-sm text-slate-400 font-semibold">/ ${ALL_WORDS.length}</span></div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 mb-1">🧩 Bài ngữ pháp hiểu rõ</div>
+            <div class="text-2xl font-extrabold text-emerald-600">${gDone} <span class="text-sm text-slate-400 font-semibold">/ ${GRAMMAR_LESSONS.length}</span></div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 mb-1">🎯 Tỷ lệ làm đúng</div>
+            <div class="text-2xl font-extrabold text-amber-500">${acc}%</div>
+            <div class="text-[11px] text-slate-400">${state.stats.correct}/${state.stats.practiced} câu đã luyện</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 mb-1">⏱️ Tổng thời gian học</div>
+            <div class="text-2xl font-extrabold text-indigo-600">${studyMin} <span class="text-sm text-slate-400 font-semibold">phút</span></div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-800 mb-3 flex items-center gap-2">🧭 Lộ trình ôn thi 4 bước cho em</h3>
+            <div class="space-y-2.5 text-sm">
+              <button onclick="switchTab('vocab')" class="w-full text-left p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-100 flex items-center justify-between transition">
+                <span><b>Bước 1:</b> Lật thẻ nhớ từ vựng Unit 1–6</span><span class="text-blue-600 font-bold">→</span>
+              </button>
+              <button onclick="switchTab('grammar')" class="w-full text-left p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-100 flex items-center justify-between transition">
+                <span><b>Bước 2:</b> Đọc hiểu 6 bài ngữ pháp trọng tâm</span><span class="text-blue-600 font-bold">→</span>
+              </button>
+              <button onclick="switchTab('practice')" class="w-full text-left p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-100 flex items-center justify-between transition">
+                <span><b>Bước 3:</b> Luyện đề cương (Ngữ âm, Đọc, Viết)</span><span class="text-blue-600 font-bold">→</span>
+              </button>
+              <button onclick="switchTab('exam')" class="w-full text-left p-3 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-100 flex items-center justify-between transition">
+                <span><b>Bước 4:</b> Thi thử 45 phút & chữa lỗi sai</span><span class="text-blue-600 font-bold">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-slate-800 mb-2 flex items-center gap-2">⚠️ Cần chú ý ôn lại</h3>
+              ${state.wrongQueue.length > 0 ? `
+                <p class="text-sm text-slate-600 mb-3">Hiện em đang có <b class="text-rose-600">${state.wrongQueue.length} câu làm sai</b> trong sổ tay. Mình làm lại để nhớ chắc nhé!</p>
+                <button onclick="switchTab('notebook')" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm transition">Mở sổ ôn câu sai →</button>
+              ` : `
+                <p class="text-sm text-emerald-700 bg-emerald-50 p-3 rounded-xl border border-emerald-100">Tuyệt vời! Chưa có câu sai nào tồn đọng. Em cứ tiếp tục luyện tập nhé! 🎉</p>
+              `}
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs text-slate-400">Dữ liệu tự động lưu trên máy của em</span>
+              <button id="resetAllBtn" class="text-xs font-semibold text-rose-600 hover:underline">Đặt lại dữ liệu</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("resetAllBtn").onclick = () => {
+        openConfirm("Đặt lại toàn bộ dữ liệu?", "Tiến độ học tập, từ vựng đã nhớ, câu sai và ghi chú sẽ bị xóa. Em có chắc muốn làm mới không?", () => {
+          state = structuredClone(DEFAULT_STATE);
+          saveState();
+          showToast("Đã đặt lại dữ liệu!", "🔄");
+          renderTab();
+        });
+      };
+    }
+
+    /* =====================================================================
+       2. HỌC TỪ VỰNG (FLASHCARD + CHẾ ĐỘ LUYỆN)
+       ===================================================================== */
+    let selectedUnit = 1;
+    let vocabMode = "flashcard"; // flashcard | list | quiz
+    let cardIdx = 0;
+
+    function renderVocab(root) {
+      const unitObj = VOCAB_UNITS.find(u => u.unit === selectedUnit);
+      const words = unitObj.words;
+      if (cardIdx >= words.length) cardIdx = 0;
+      const w = words[cardIdx];
+      const status = state.vocabStatus[w.id] || "unseen";
+
+      const statusLabels = {
+        unseen: { text: "Chưa học", cls: "bg-slate-100 text-slate-600" },
+        learning: { text: "Đang học", cls: "bg-amber-100 text-amber-700" },
+        mastered: { text: "Đã nhớ", cls: "bg-emerald-100 text-emerald-700" },
+        review: { text: "Cần ôn lại", cls: "bg-rose-100 text-rose-700" }
+      };
+
+      root.innerHTML = `
+        <div class="mb-5">
+          <h2 class="text-2xl font-extrabold text-slate-800">📚 Học từ vựng Unit 1–6</h2>
+          <p class="text-sm text-slate-500">Bám sát danh sách từ trọng tâm trong đề cương ôn thi HK1.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-4">
+          ${VOCAB_UNITS.map(u => `
+            <button onclick="selectedUnit=${u.unit};cardIdx=0;renderTab()" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${selectedUnit === u.unit ? 'bg-blue-600 text-white shadow' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
+              Unit ${u.unit}
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="flex gap-2 mb-5 border-b border-slate-200 pb-3">
+          <button onclick="vocabMode='flashcard';renderTab()" class="px-4 py-2 rounded-xl text-sm font-semibold ${vocabMode === 'flashcard' ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-200 text-slate-600'}">🃏 Flashcard lật thẻ</button>
+          <button onclick="vocabMode='list';renderTab()" class="px-4 py-2 rounded-xl text-sm font-semibold ${vocabMode === 'list' ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-200 text-slate-600'}">📋 Danh sách từ</button>
+          <button onclick="vocabMode='quiz';renderTab()" class="px-4 py-2 rounded-xl text-sm font-semibold ${vocabMode === 'quiz' ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-200 text-slate-600'}">⚡ Trắc nghiệm nhanh</button>
+        </div>
+
+        ${vocabMode === "flashcard" ? `
+          <div class="max-w-xl mx-auto">
+            <div class="flex justify-between items-center text-xs font-semibold text-slate-500 mb-2">
+              <span>${unitObj.title}</span>
+              <span>Thẻ ${cardIdx + 1} / ${words.length}</span>
+            </div>
+            <div class="perspective h-72 cursor-pointer mb-4" onclick="this.querySelector('.flip-card').classList.toggle('flipped')">
+              <div class="flip-card w-full h-full">
+                <div class="flip-card-inner shadow-lg rounded-3xl">
+                  <div class="flip-card-front bg-white border-2 border-blue-100 p-6 flex flex-col items-center justify-center text-center">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold mb-3 ${statusLabels[status].cls}">${statusLabels[status].text}</span>
+                    <div class="text-3xl md:text-4xl font-extrabold text-blue-700 mb-2">${w.en}</div>
+                    <div class="text-slate-500 text-sm font-medium mb-2">${w.ipa} • <span class="italic">(${w.type})</span></div>
+                    <p class="text-xs text-slate-400 mt-4">👆 Bấm vào thẻ để xem nghĩa tiếng Việt</p>
+                  </div>
+                  <div class="flip-card-back bg-gradient-to-br from-blue-600 to-indigo-600 text-white p-6 flex flex-col items-center justify-center text-center">
+                    <div class="text-2xl md:text-3xl font-extrabold mb-3">${w.vi}</div>
+                    <div class="bg-white/15 rounded-2xl p-3 text-sm w-full">
+                      <p class="font-semibold mb-1">"${w.exEn}"</p>
+                      <p class="text-blue-100 text-xs">${w.exVi}</p>
+                    </div>
+                    <p class="text-xs text-blue-200 mt-4">👆 Bấm để quay lại mặt tiếng Anh</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 mb-4">
+              <button onclick="setVocabStatus('${w.id}','review')" class="py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs border border-rose-200">😓 Cần ôn lại</button>
+              <button onclick="setVocabStatus('${w.id}','learning')" class="py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold text-xs border border-amber-200">🤔 Đang học</button>
+              <button onclick="setVocabStatus('${w.id}','mastered')" class="py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs border border-emerald-200">✅ Đã nhớ</button>
+            </div>
+
+            <div class="flex justify-between gap-3">
+              <button onclick="cardIdx=(cardIdx-1+${words.length})%${words.length};renderTab()" class="flex-1 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 font-bold text-sm">← Từ trước</button>
+              <button onclick="cardIdx=(cardIdx+1)%${words.length};renderTab()" class="flex-1 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">Từ tiếp theo →</button>
+            </div>
+          </div>
+        ` : vocabMode === "list" ? `
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-slate-50 text-slate-600 text-xs uppercase">
+                  <tr><th class="p-3">Từ tiếng Anh</th><th class="p-3">Phiên âm</th><th class="p-3">Nghĩa tiếng Việt</th><th class="p-3">Trạng thái</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${words.map(item => {
+                    const st = state.vocabStatus[item.id] || "unseen";
+                    return `
+                      <tr class="hover:bg-slate-50">
+                        <td class="p-3 font-bold text-blue-700">${item.en} <span class="text-xs font-normal text-slate-400">(${item.type})</span></td>
+                        <td class="p-3 text-slate-500 text-xs">${item.ipa}</td>
+                        <td class="p-3 font-medium text-slate-800">${item.vi}</td>
+                        <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${statusLabels[st].cls}">${statusLabels[st].text}</span></td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` : renderVocabQuizHtml(words)}
+      `;
+    }
+
+    function setVocabStatus(id, status) {
+      state.vocabStatus[id] = status;
+      if (status === "mastered") state.xp += 5;
+      saveState();
+      showToast(status === "mastered" ? "Đã lưu: Đã nhớ từ này! (+5 XP)" : "Đã cập nhật trạng thái từ!", "📚");
+      renderTab();
+    }
+
+    function renderVocabQuizHtml(words) {
+      const target = words[Math.floor(Math.random() * words.length)];
+      const others = ALL_WORDS.filter(x => x.id !== target.id).sort(() => 0.5 - Math.random()).slice(0, 3);
+      const opts = [target, ...others].sort(() => 0.5 - Math.random());
+      return `
+        <div class="max-w-xl mx-auto bg-white rounded-3xl p-6 border border-slate-200 shadow-sm text-center">
+          <p class="text-xs font-bold text-indigo-600 uppercase mb-2">Chọn nghĩa tiếng Việt đúng</p>
+          <div class="text-3xl font-extrabold text-slate-800 mb-1">${target.en}</div>
+          <p class="text-sm text-slate-400 mb-5">${target.ipa}</p>
+          <div class="grid gap-2.5">
+            ${opts.map(o => `
+              <button onclick="checkVocabQuiz('${target.id}','${o.id}','${target.vi.replace(/'/g,"")}')" class="py-3 px-4 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50 font-semibold text-sm text-slate-700 transition">
+                ${o.vi}
+              </button>
+            `).join("")}
+          </div>
+          <div id="vqFeedback" class="mt-4 text-sm font-semibold hidden"></div>
+        </div>
+      `;
+    }
+
+    function checkVocabQuiz(targetId, pickedId, vi) {
+      const isOk = targetId === pickedId;
+      const fb = document.getElementById("vqFeedback");
+      fb.classList.remove("hidden");
+      if (isOk) {
+        state.vocabStatus[targetId] = "mastered";
+        state.xp += 5;
+        state.stats.practiced++;
+        state.stats.correct++;
+        saveState();
+        fb.innerHTML = `<span class="text-emerald-600">✅ Chính xác! +5 XP. Đang tải từ mới...</span>`;
+        setTimeout(() => renderTab(), 900);
+      } else {
+        state.vocabStatus[targetId] = "review";
+        state.stats.practiced++;
+        saveState();
+        fb.innerHTML = `<span class="text-rose-600">❌ Chưa đúng rồi. Nghĩa đúng là: <b>${vi}</b></span>`;
+      }
+    }
+
+    /* =====================================================================
+       3. HỌC NGỮ PHÁP (TỪNG BƯỚC TỪ CƠ BẢN ĐẾN VẬN DỤNG)
+       ===================================================================== */
+    let activeGrammarId = "g1";
+
+    function renderGrammar(root) {
+      const g = GRAMMAR_LESSONS.find(x => x.id === activeGrammarId);
+      const assess = state.grammarAssess[g.id] || "";
+
+      root.innerHTML = `
+        <div class="mb-5">
+          <h2 class="text-2xl font-extrabold text-slate-800">🧩 Học Ngữ Pháp (Unit 1–6)</h2>
+          <p class="text-sm text-slate-500">Giải thích bằng tiếng Việt đơn giản, có ví dụ dễ nhớ và gợi ý mở dần.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-5">
+          ${GRAMMAR_LESSONS.map(l => {
+            const st = state.grammarAssess[l.id];
+            const dot = st === "understood" ? "🟢" : st === "partial" ? "🟡" : "⚪";
+            return `
+              <button onclick="activeGrammarId='${l.id}';renderTab()" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${activeGrammarId === l.id ? 'bg-blue-600 text-white shadow' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
+                ${dot} Unit ${l.unit}
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 md:p-7 border border-slate-200 shadow-sm space-y-6">
+          <div>
+            <h3 class="text-xl font-extrabold text-blue-700 mb-1">${g.title}</h3>
+            <p class="text-slate-600 text-sm">${g.summary}</p>
+          </div>
+
+          <div class="bg-blue-50 border border-blue-100 rounded-2xl p-4">
+            <h4 class="font-bold text-blue-900 text-sm mb-2">📌 Công thức cần nhớ:</h4>
+            <ul class="space-y-1.5 text-sm text-blue-800 font-medium">
+              ${g.formula.map(f => `<li>• ${f}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-amber-50 border border-amber-100 rounded-2xl p-4">
+              <h4 class="font-bold text-amber-900 text-sm mb-1.5">🔎 Dấu hiệu nhận biết</h4>
+              <p class="text-sm text-amber-800">${g.signals}</p>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4">
+              <h4 class="font-bold text-emerald-900 text-sm mb-1.5">💡 Mẹo ghi nhớ nhanh</h4>
+              <p class="text-sm text-emerald-800">${g.tip}</p>
+            </div>
+          </div>
+
+          <div class="bg-rose-50 border border-rose-100 rounded-2xl p-4">
+            <h4 class="font-bold text-rose-900 text-sm mb-1.5">⚠️ Lỗi sai học sinh hay mắc:</h4>
+            <ul class="space-y-1 text-sm text-rose-800">
+              ${g.mistakes.map(m => `<li>• ${m}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-slate-800 text-sm mb-3">📖 3 Ví dụ minh họa dễ hiểu:</h4>
+            <div class="space-y-3">
+              ${g.examples.map(ex => `
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                  <div class="font-bold text-slate-800 text-sm">${ex.en}</div>
+                  <div class="text-slate-600 text-xs mt-0.5">→ ${ex.vi}</div>
+                  <div class="text-blue-600 text-xs mt-1 font-medium">Vì sao dùng: ${ex.why}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-slate-800 text-sm mb-3">✍️ Kiểm tra nhanh (Gợi ý mở dần)</h4>
+            <div class="space-y-4">
+              ${g.quiz.map((q, idx) => renderQuizCard({ ...q, id: `${g.id}_q${idx}`, topic: g.title })).join("")}
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200">
+            <h4 class="font-bold text-slate-800 text-sm mb-3">📊 Tự đánh giá mức độ hiểu bài của em:</h4>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setGrammarAssess('${g.id}','not')" class="px-4 py-2 rounded-xl text-xs font-bold border ${assess==='not'?'bg-rose-600 text-white border-rose-600':'bg-white text-slate-600 border-slate-200'}">🔴 Chưa hiểu</button>
+              <button onclick="setGrammarAssess('${g.id}','partial')" class="px-4 py-2 rounded-xl text-xs font-bold border ${assess==='partial'?'bg-amber-500 text-white border-amber-500':'bg-white text-slate-600 border-slate-200'}">🟡 Hiểu một phần</button>
+              <button onclick="setGrammarAssess('${g.id}','understood')" class="px-4 py-2 rounded-xl text-xs font-bold border ${assess==='understood'?'bg-emerald-600 text-white border-emerald-600':'bg-white text-slate-600 border-slate-200'}">🟢 Đã hiểu & tự làm được</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setGrammarAssess(id, level) {
+      state.grammarAssess[id] = level;
+      if (level === "understood") state.xp += 15;
+      saveState();
+      showToast("Đã lưu mức độ tự đánh giá!", "✅");
+      renderTab();
+    }
+
+    /* Component câu hỏi trắc nghiệm có 3 cấp độ gợi ý */
+    window._quizMap = {};
+    function renderQuizCard(item) {
+      window._quizMap[item.id] = item;
+      return `
+        <div class="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm" id="card_${item.id}">
+          <div class="text-sm font-bold text-slate-800 mb-3">${item.q}</div>
+          <div class="grid sm:grid-cols-2 gap-2 mb-3">
+            ${item.opts.map((opt, i) => `
+              <button onclick="answerQuiz('${item.id}', ${i})" class="text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50 text-sm font-medium transition" id="opt_${item.id}_${i}">
+                <span class="font-bold mr-1">${String.fromCharCode(65 + i)}.</span> ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            ${item.hint1 ? `<button onclick="document.getElementById('h1_${item.id}').classList.toggle('hidden')" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 font-semibold hover:bg-amber-100">💡 Gợi ý 1</button>` : ""}
+            ${item.hint2 ? `<button onclick="document.getElementById('h2_${item.id}').classList.toggle('hidden')" class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 font-semibold hover:bg-blue-100">🔎 Gợi ý 2</button>` : ""}
+          </div>
+          ${item.hint1 ? `<div id="h1_${item.id}" class="hidden mt-2 text-xs bg-amber-50 p-2.5 rounded-xl text-amber-800"><b>Gợi ý 1:</b> ${item.hint1}</div>` : ""}
+          ${item.hint2 ? `<div id="h2_${item.id}" class="hidden mt-2 text-xs bg-blue-50 p-2.5 rounded-xl text-blue-800"><b>Gợi ý 2:</b> ${item.hint2}</div>` : ""}
+          <div id="fb_${item.id}" class="hidden mt-3 text-xs p-3 rounded-xl font-medium"></div>
+        </div>
+      `;
+    }
+
+    function answerQuiz(id, picked) {
+      const item = window._quizMap[id];
+      const isOk = picked === item.ans;
+      const fb = document.getElementById(`fb_${id}`);
+      fb.classList.remove("hidden");
+      if (isOk) {
+        fb.className = "mt-3 text-xs p-3 rounded-xl font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
+        fb.innerHTML = `✅ <b>Đúng rồi! (+10 XP)</b> ${item.exp}`;
+        document.getElementById(`opt_${id}_${picked}`).classList.add("bg-emerald-100", "border-emerald-500", "text-emerald-900");
+      } else {
+        fb.className = "mt-3 text-xs p-3 rounded-xl font-medium bg-rose-50 text-rose-800 border border-rose-200";
+        fb.innerHTML = `❌ <b>Chưa đúng.</b> Đáp án đúng là <b>${String.fromCharCode(65 + item.ans)}</b>. <br/>${item.exp} <br/><span class="text-[11px] opacity-80">(Đã tự lưu vào Sổ ôn câu sai)</span>`;
+        document.getElementById(`opt_${id}_${picked}`).classList.add("bg-rose-100", "border-rose-500", "text-rose-900");
+      }
+      recordAnswer(item, isOk);
+    }
+
+    /* =====================================================================
+       4. PHÁT ÂM & GIAO TIẾP
+       ===================================================================== */
+    function renderPronun(root) {
+      root.innerHTML = `
+        <div class="mb-5">
+          <h2 class="text-2xl font-extrabold text-slate-800">🗣️ Phát âm & Giao tiếp</h2>
+          <p class="text-sm text-slate-500">Quy tắc phát âm đuôi -s/-es, các cặp âm trọng tâm và mẫu câu hỏi chỉ đường.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm mb-6">
+          <h3 class="font-bold text-slate-800 mb-3">1. Quy tắc phát âm đuôi -s / -es</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead class="bg-blue-50 text-blue-900">
+                <tr><th class="p-3 rounded-tl-xl">Cách đọc</th><th class="p-3">Quy tắc nhận biết</th><th class="p-3 rounded-tr-xl">Ví dụ</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="p-3 font-extrabold text-blue-700">/s/</td><td class="p-3">Âm vô thanh: -p, -k, -t, -f, -gh, -ph, -th</td><td class="p-3 italic">books, lamps, sinks, cats</td></tr>
+                <tr><td class="p-3 font-extrabold text-indigo-700">/ɪz/</td><td class="p-3">Âm gió: -s, -ss, -x, -z, -sh, -ch, -ce, -ge</td><td class="p-3 italic">wishes, branches, houses, boxes</td></tr>
+                <tr><td class="p-3 font-extrabold text-emerald-700">/z/</td><td class="p-3">Nguyên âm và phụ âm hữu thanh còn lại</td><td class="p-3 italic">photos, clothes, pens, bags</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 mb-6">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="font-extrabold text-blue-700 mb-1">/ɑː/ và /ʌ/</div>
+            <p class="text-xs text-slate-600"><b>/ɑː/:</b> smart, art, class, father, garden<br/><b>/ʌ/:</b> subject, study, Monday, compass, cousin</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="font-extrabold text-indigo-700 mb-1">/ɪ/ và /iː/</div>
+            <p class="text-xs text-slate-600"><b>/ɪ/:</b> historic, city, busy, village, noisy<br/><b>/iː/:</b> peaceful, cheap, street, green</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+            <div class="font-extrabold text-emerald-700 mb-1">/s/ và /ʃ/</div>
+            <p class="text-xs text-slate-600"><b>/s/:</b> celebrate, spring, blossom, rice<br/><b>/ʃ/:</b> wish, shopping, special, sugar</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm mb-6">
+          <h3 class="font-bold text-slate-800 mb-3">2. Mẫu câu hỏi & chỉ đường (Communication)</h3>
+          <div class="grid md:grid-cols-2 gap-4 text-sm">
+            <div class="bg-amber-50 p-4 rounded-2xl border border-amber-100">
+              <div class="font-bold text-amber-900 mb-1">❓ Hỏi đường (Asking for directions)</div>
+              <ul class="space-y-1 text-amber-800">
+                <li>• Excuse me, how can I get to...?</li>
+                <li>• Could you show me the way to...?</li>
+                <li>• Where is the nearest...?</li>
+              </ul>
+            </div>
+            <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100">
+              <div class="font-bold text-emerald-900 mb-1">👉 Chỉ đường (Giving directions)</div>
+              <ul class="space-y-1 text-emerald-800">
+                <li>• Go straight ahead. (Đi thẳng)</li>
+                <li>• Turn left / right at the traffic lights.</li>
+                <li>• Take the first turning on the left.</li>
+                <li>• It's on your left/right, opposite the...</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="font-bold text-slate-800 mb-3">3. Bài tập Ngữ âm trong đề cương (10 câu)</h3>
+        <div class="space-y-3">
+          ${PRONUN_QUESTIONS.map(q => renderQuizCard({ ...q, topic: "Ngữ âm" })).join("")}
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       5. LUYỆN CÁC DẠNG BÀI TẬP (TRẮC NGHIỆM, ĐỌC HIỂU, VIẾT)
+       ===================================================================== */
+    let practiceTab = "mcq"; // mcq | reading | writing
+    let practiceUnit = "all";
+
+    function renderPractice(root) {
+      const shownMcq = practiceUnit === "all" ? MCQ_BANK : MCQ_BANK.filter(q => q.topic.includes(`Unit ${practiceUnit} -`));
+      root.innerHTML = `
+        <div class="mb-5">
+          <h2 class="text-2xl font-extrabold text-slate-800">✍️ Luyện tập theo Unit 1–6</h2>
+          <p class="text-sm text-slate-500">${MCQ_BANK.length} câu Từ vựng & Ngữ pháp • ${PRONUN_QUESTIONS.length} câu Ngữ âm • 4 bài Đọc hiểu • Bài tập Viết.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-5">
+          <button onclick="practiceTab='mcq';renderTab()" class="px-4 py-2 rounded-xl text-sm font-bold ${practiceTab==='mcq'?'bg-blue-600 text-white shadow':'bg-white border border-slate-200 text-slate-600'}">📝 Từ vựng & Ngữ pháp (15 câu)</button>
+          <button onclick="practiceTab='reading';renderTab()" class="px-4 py-2 rounded-xl text-sm font-bold ${practiceTab==='reading'?'bg-blue-600 text-white shadow':'bg-white border border-slate-200 text-slate-600'}">📖 Đọc hiểu (4 đoạn văn)</button>
+          <button onclick="practiceTab='writing';renderTab()" class="px-4 py-2 rounded-xl text-sm font-bold ${practiceTab==='writing'?'bg-blue-600 text-white shadow':'bg-white border border-slate-200 text-slate-600'}">✏️ Luyện Viết (A, B, C, D)</button>
+        </div>
+
+        ${practiceTab === "mcq" ? `
+          <div class="fun-card p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div><div class="font-extrabold text-slate-800">🎯 Chọn Unit muốn luyện</div><p class="text-xs text-slate-500">Lọc câu hỏi theo đúng từng bài trong sách.</p></div>
+            <select id="practiceUnitSelect" onchange="practiceUnit=this.value;renderTab()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold">
+              <option value="all" ${practiceUnit==='all'?'selected':''}>Tất cả Unit 1–6</option>
+              ${[1,2,3,4,5,6].map(u=>`<option value="${u}" ${practiceUnit===String(u)?'selected':''}>Unit ${u}</option>`).join("")}
+            </select>
+            <span class="unit-chip bg-blue-50 text-blue-700">${shownMcq.length} câu hỏi</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3 mb-4">
+            ${[1,2,3,4,5,6].map((u,i)=>`<button onclick="practiceUnit='${u}';renderTab()" class="fun-card p-3 text-left"><div class="text-2xl mb-1">${['🏫','🏠','🧑‍🤝‍🧑','🏙️','🏞️','🧧'][i]}</div><div class="font-extrabold text-slate-800">Unit ${u}</div><div class="text-xs text-slate-500">${VOCAB_UNITS[u-1].title.replace(`Unit ${u}: `,'')}</div></button>`).join('')}
+          </div>
+          <div class="space-y-4">
+            ${shownMcq.map(q => renderQuizCard(q)).join("")}
+          </div>
+        ` : practiceTab === "reading" ? `
+          <div class="space-y-6">
+            ${READING_PASSAGES.map(p => `
+              <div class="bg-white rounded-3xl p-5 md:p-6 border border-slate-200 shadow-sm">
+                <h3 class="font-extrabold text-blue-700 text-lg mb-3">${p.title}</h3>
+                <div class="bg-slate-50 p-4 rounded-2xl text-sm text-slate-700 leading-relaxed mb-4 border border-slate-100">${p.text}</div>
+                <div class="space-y-3">
+                  ${p.questions.map(q => renderQuizCard({ ...q, topic: "Đọc hiểu" })).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        ` : `
+          <div class="space-y-6">
+            ${WRITING_TASKS.map(sec => `
+              <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+                <h3 class="font-bold text-slate-800 mb-4">${sec.section}</h3>
+                <div class="space-y-4">
+                  ${sec.items.map(it => `
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                      <div class="text-sm font-semibold text-slate-800 mb-2">${it.prompt}</div>
+                      <input type="text" id="wi_${it.id}" placeholder="Nhập câu trả lời của em..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 mb-2" />
+                      <div class="flex flex-wrap gap-2">
+                        <button onclick="checkWriting('${it.id}', \`${it.ans.replace(/'/g,"\\'")}\`)" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700">Kiểm tra</button>
+                        <button onclick="document.getElementById('wh_${it.id}').classList.toggle('hidden')" class="px-3.5 py-1.5 rounded-lg bg-amber-50 text-amber-700 text-xs font-bold hover:bg-amber-100">💡 Gợi ý</button>
+                        <button onclick="document.getElementById('wa_${it.id}').classList.toggle('hidden')" class="px-3.5 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-300">Xem đáp án</button>
+                      </div>
+                      <div id="wh_${it.id}" class="hidden mt-2 text-xs text-amber-800 bg-amber-50 p-2 rounded-lg"><b>Gợi ý:</b> ${it.hint}</div>
+                      <div id="wa_${it.id}" class="hidden mt-2 text-xs text-emerald-800 bg-emerald-50 p-2 rounded-lg"><b>Đáp án chuẩn:</b> ${it.ans}</div>
+                      <div id="wf_${it.id}" class="hidden mt-2 text-xs font-semibold"></div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `}
+      `;
+    }
+
+    function checkWriting(id, correctAns) {
+      const val = document.getElementById(`wi_${id}`).value.trim().toLowerCase().replace(/\s+/g, " ").replace(/\.$/, "");
+      const target = correctAns.trim().toLowerCase().replace(/\s+/g, " ").replace(/\.$/, "");
+      const fb = document.getElementById(`wf_${id}`);
+      fb.classList.remove("hidden");
+      if (val === target) {
+        fb.className = "mt-2 text-xs font-semibold text-emerald-700";
+        fb.textContent = "✅ Chính xác tuyệt đối! (+15 XP)";
+        state.xp += 15;
+        saveState();
+      } else {
+        fb.className = "mt-2 text-xs font-semibold text-rose-600";
+        fb.textContent = "❌ Chưa khớp hoàn toàn, em bấm Gợi ý hoặc Xem đáp án để so sánh từng chữ nhé!";
+      }
+    }
+
+    /* =====================================================================
+       6. THI THỬ CUỐI HỌC KÌ I (45 PHÚT)
+       ===================================================================== */
+    let examState = null;
+    let examInterval = null;
+
+    function buildExamQuestions() {
+      const list = [];
+      PRONUN_QUESTIONS.slice(0, 5).forEach(q => list.push({ ...q, sec: "Ngữ âm" }));
+      const pickedMcq = [...MCQ_BANK].sort(() => Math.random() - 0.5).slice(0, 20);
+      pickedMcq.forEach(q => list.push({ ...q, sec: "Từ vựng & Ngữ pháp" }));
+      READING_PASSAGES[2].questions.forEach(q => list.push({ ...q, sec: "Đọc hiểu (Sơn Đoòng)" }));
+      return list;
+    }
+
+    function renderExam(root) {
+      if (!examState) {
+        root.innerHTML = `
+          <div class="max-w-2xl mx-auto bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm text-center">
+            <div class="text-5xl mb-3">📝</div>
+            <h2 class="text-2xl font-extrabold text-slate-800 mb-2">Thi thử Cuối Học Kì I</h2>
+            <p class="text-sm text-slate-600 mb-4">Đề mô phỏng bám sát đề cương gồm <b>30 câu</b> (5 câu Ngữ âm, 20 câu Từ vựng & Ngữ pháp, 5 câu Đọc hiểu) trong thời gian <b>45 phút</b>.</p>
+            <div class="bg-amber-50 border border-amber-200 text-amber-800 text-xs p-3 rounded-xl mb-6 text-left">
+              <b>Lưu ý:</b> Đây là đề thi thử mô phỏng dựa trên đề cương ôn tập để em rèn kỹ năng làm bài, không phải đề thi chính thức của trường.
+            </div>
+            <button onclick="startExam()" class="px-8 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-lg transition">Bắt đầu làm bài (45:00)</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (examState.submitted) {
+        const total = examState.questions.length;
+        let right = 0;
+        let unanswered = 0;
+        const wrongs = [];
+        examState.questions.forEach((q, idx) => {
+          const picked = examState.answers[idx];
+          if (picked === undefined) unanswered++;
+          else if (picked === q.ans) right++;
+          else wrongs.push({ q, picked, idx });
+        });
+        const score10 = ((right / total) * 10).toFixed(1);
+
+        root.innerHTML = `
+          <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm mb-6">
+            <div class="text-center mb-6">
+              <div class="text-4xl font-extrabold text-blue-600 mb-1">${score10} / 10 điểm</div>
+              <p class="text-sm text-slate-600">Đúng <b>${right}/${total}</b> • Sai <b>${wrongs.length}</b> • Chưa làm <b>${unanswered}</b></p>
+            </div>
+            <div class="flex justify-center gap-3 mb-6">
+              <button onclick="examState=null;renderTab()" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-sm">Làm lại đề mới</button>
+              <button onclick="switchTab('notebook')" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">Xem Sổ ôn câu sai</button>
+            </div>
+            <h3 class="font-bold text-slate-800 mb-3">Chữa chi tiết các câu sai:</h3>
+            <div class="space-y-3">
+              ${wrongs.length === 0 ? `<div class="p-4 bg-emerald-50 text-emerald-700 rounded-2xl text-sm font-semibold">Xuất sắc! Em không sai câu nào!</div>` :
+                wrongs.map(w => `
+                  <div class="p-4 bg-rose-50 border border-rose-100 rounded-2xl text-sm">
+                    <div class="font-bold text-slate-800 mb-1">Câu ${w.idx + 1}: ${w.q.q}</div>
+                    <div class="text-xs text-rose-700">Em chọn: ${w.q.opts[w.picked]} • Đáp án đúng: <b>${w.q.opts[w.q.ans]}</b></div>
+                    <div class="text-xs text-slate-700 mt-1">💡 ${w.q.exp}</div>
+                  </div>
+                `).join("")
+              }
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = examState.questions[examState.cur];
+      const answeredCount = Object.keys(examState.answers).length;
+
+      root.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm mb-4">
+          <div class="font-bold text-slate-800 text-sm">⏱️ Còn lại: <span id="examClock" class="text-rose-600 font-extrabold">${formatTime(examState.timeLeft)}</span></div>
+          <div class="text-xs font-semibold text-slate-500">Đã làm: ${answeredCount}/${examState.questions.length} câu</div>
+          <button onclick="confirmSubmitExam()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">Nộp bài</button>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-4">
+          <div class="md:col-span-3 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs font-bold bg-blue-50 text-blue-700 px-3 py-1 rounded-full">${q.sec}</span>
+              <button onclick="toggleFlag(${examState.cur})" class="text-xs font-bold ${examState.flags[examState.cur] ? 'text-amber-600' : 'text-slate-400'}">
+                ${examState.flags[examState.cur] ? '🚩 Đã đánh dấu xem lại' : '🏳️ Đánh dấu chưa chắc'}
+              </button>
+            </div>
+            <div class="text-base font-bold text-slate-800 mb-4">Câu ${examState.cur + 1}: ${q.q}</div>
+            <div class="space-y-2.5 mb-6">
+              ${q.opts.map((opt, i) => `
+                <button onclick="pickExamOpt(${examState.cur}, ${i})" class="w-full text-left px-4 py-3 rounded-xl border text-sm font-medium transition ${examState.answers[examState.cur] === i ? 'bg-blue-600 text-white border-blue-600' : 'bg-white border-slate-200 hover:bg-blue-50'}">
+                  <span class="font-bold mr-2">${String.fromCharCode(65 + i)}.</span> ${opt}
+                </button>
+              `).join("")}
+            </div>
+            <div class="flex justify-between">
+              <button onclick="examState.cur=Math.max(0,examState.cur-1);renderTab()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">← Câu trước</button>
+              <button onclick="examState.cur=Math.min(${examState.questions.length-1},examState.cur+1);renderTab()" class="px-4 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-sm">Câu tiếp →</button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm">
+            <div class="text-xs font-bold text-slate-600 mb-3">Danh sách câu hỏi</div>
+            <div class="grid grid-cols-5 gap-2">
+              ${examState.questions.map((_, i) => {
+                const isCur = i === examState.cur;
+                const isAns = examState.answers[i] !== undefined;
+                const isFlag = examState.flags[i];
+                let cls = "bg-slate-100 text-slate-600";
+                if (isFlag) cls = "bg-amber-400 text-white";
+                else if (isAns) cls = "bg-blue-600 text-white";
+                return `<button onclick="examState.cur=${i};renderTab()" class="h-9 rounded-lg text-xs font-bold ${cls} ${isCur ? 'ring-2 ring-slate-900' : ''}">${i + 1}</button>`;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function startExam() {
+      examState = {
+        questions: buildExamQuestions(),
+        answers: {},
+        flags: {},
+        cur: 0,
+        timeLeft: 45 * 60,
+        submitted: false
+      };
+      clearInterval(examInterval);
+      examInterval = setInterval(() => {
+        if (!examState || examState.submitted) return clearInterval(examInterval);
+        examState.timeLeft--;
+        const el = document.getElementById("examClock");
+        if (el) el.textContent = formatTime(examState.timeLeft);
+        if (examState.timeLeft <= 0) submitExam();
+      }, 1000);
+      renderTab();
+    }
+
+    function pickExamOpt(idx, opt) {
+      examState.answers[idx] = opt;
+      renderTab();
+    }
+
+    function toggleFlag(idx) {
+      examState.flags[idx] = !examState.flags[idx];
+      renderTab();
+    }
+
+    function confirmSubmitExam() {
+      openConfirm("Nộp bài thi thử?", "Em có chắc chắn muốn nộp bài và xem điểm ngay bây giờ không?", submitExam);
+    }
+
+    function submitExam() {
+      clearInterval(examInterval);
+      examState.submitted = true;
+      examState.questions.forEach((q, i) => {
+        if (examState.answers[i] !== undefined && examState.answers[i] !== q.ans) {
+          recordAnswer({ ...q, id: `ex_${q.id}` }, false);
+        }
+      });
+      saveState();
+      renderTab();
+    }
+
+    /* =====================================================================
+       7. SỔ TAY KIẾN THỨC & ÔN CÂU SAI
+       ===================================================================== */
+    function renderNotebook(root) {
+      root.innerHTML = `
+        <div class="mb-5">
+          <h2 class="text-2xl font-extrabold text-slate-800">📒 Sổ tay kiến thức & Ôn câu sai</h2>
+          <p class="text-sm text-slate-500">Nơi tự động gom câu làm sai và lưu ghi chú cá nhân của em.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-800 mb-3">❌ Danh sách câu cần ôn lại (${state.wrongQueue.length})</h3>
+            ${state.wrongQueue.length === 0 ? `
+              <p class="text-sm text-emerald-700 bg-emerald-50 p-4 rounded-2xl">Không có câu sai nào! Em đang làm rất tốt! 🎉</p>
+            ` : `
+              <div class="space-y-3">
+                ${state.wrongQueue.map((w, idx) => `
+                  <div class="p-3.5 rounded-2xl bg-rose-50/60 border border-rose-100 text-sm">
+                    <div class="text-[11px] font-bold text-rose-600 mb-1">${w.topic}</div>
+                    <div class="font-semibold text-slate-800 mb-2">${w.q}</div>
+                    <div class="text-xs text-slate-600 mb-2">💡 Đáp án đúng: <b>${w.opts[w.ans]}</b> — ${w.exp}</div>
+                    <button onclick="markWrongMastered(${idx})" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">Em đã hiểu, xóa khỏi danh sách</button>
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-800 mb-3">📝 Ghi chú cá nhân</h3>
+            <div class="flex flex-col gap-2 mb-4">
+              <select id="noteCat" class="px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                <option>Từ vựng</option>
+                <option>Ngữ pháp</option>
+                <option>Lỗi sai</option>
+                <option>Mẹo làm bài</option>
+                <option>Hỏi giáo viên</option>
+              </select>
+              <textarea id="noteText" rows="2" placeholder="Viết điều em cần nhớ vào đây..." class="px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+              <button onclick="addNote()" class="py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">+ Thêm ghi chú</button>
+            </div>
+            <div class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+              ${state.notes.map((n, idx) => `
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex justify-between items-start gap-2">
+                  <div>
+                    <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-700 mb-1">${n.cat}</span>
+                    <div class="text-sm text-slate-700">${n.text}</div>
+                  </div>
+                  <button onclick="deleteNote(${idx})" class="text-rose-500 hover:text-rose-700 text-xs font-bold">Xóa</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function markWrongMastered(idx) {
+      state.wrongQueue.splice(idx, 1);
+      state.xp += 10;
+      saveState();
+      showToast("Tuyệt vời! Đã chuyển sang đã nắm vững (+10 XP)", "✅");
+      renderTab();
+    }
+
+    function addNote() {
+      const cat = document.getElementById("noteCat").value;
+      const text = document.getElementById("noteText").value.trim();
+      if (!text) return;
+      state.notes.unshift({ id: Date.now().toString(), cat, text });
+      saveState();
+      showToast("Đã lưu ghi chú!", "📝");
+      renderTab();
+    }
+
+    function deleteNote(idx) {
+      state.notes.splice(idx, 1);
+      saveState();
+      renderTab();
+    }
+
+    /* =====================================================================
+       8. ĐỒNG HỒ HỌC TẬP (POMODORO 25/5 & ĐẾM THỜI GIAN)
+       ===================================================================== */
+    function renderTimer(root) {
+      root.innerHTML = `
+        <div class="mb-5">
+          <h2 class="text-2xl font-extrabold text-slate-800">⏰ Đồng hồ học tập</h2>
+          <p class="text-sm text-slate-500">Học 25 phút tập trung, nghỉ 5 phút để nhớ lâu hơn.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm text-center">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-3 ${pomoMode === 'study' ? 'bg-blue-100 text-blue-700' : 'bg-emerald-100 text-emerald-700'}">
+              ${pomoMode === 'study' ? '🎯 Pomodoro: Giờ học (25p)' : '☕ Pomodoro: Giờ nghỉ (5p)'}
+            </span>
+            <div id="pomoDisplay" class="text-6xl font-extrabold text-slate-800 tracking-tight my-4">${formatTime(pomoSeconds)}</div>
+            <div class="flex justify-center gap-2 mb-4">
+              <button onclick="togglePomo()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">${pomoRunning ? 'Tạm dừng' : 'Bắt đầu'}</button>
+              <button onclick="resetPomo('study')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Học 25p</button>
+              <button onclick="resetPomo('break')" class="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-sm">Nghỉ 5p</button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm text-center">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-3 bg-indigo-100 text-indigo-700">⏱️ Đồng hồ bấm giờ tự do</span>
+            <div id="swDisplay" class="text-6xl font-extrabold text-slate-800 tracking-tight my-4">${formatTime(stopwatchSec)}</div>
+            <div class="flex justify-center gap-2 mb-4">
+              <button onclick="toggleSW()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">${stopwatchRunning ? 'Tạm dừng' : 'Bắt đầu'}</button>
+              <button onclick="resetSW()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Đặt lại</button>
+            </div>
+            <p class="text-xs text-slate-500">Tổng thời gian đã lưu: <b>${Math.floor(state.studySeconds / 60)} phút</b></p>
+          </div>
+        </div>
+      `;
+    }
+
+    function togglePomo() {
+      pomoRunning = !pomoRunning;
+      clearInterval(timerInterval);
+      if (pomoRunning) {
+        timerInterval = setInterval(() => {
+          pomoSeconds--;
+          if (pomoMode === "study") { state.studySeconds++; if (state.studySeconds % 15 === 0) saveState(); }
+          const el = document.getElementById("pomoDisplay");
+          if (el) el.textContent = formatTime(pomoSeconds);
+          if (pomoSeconds <= 0) {
+            clearInterval(timerInterval);
+            pomoRunning = false;
+            showToast(pomoMode === "study" ? "Hết 25 phút học rồi! Nghỉ ngơi 5 phút nhé." : "Hết giờ nghỉ, mình học tiếp nào!", "🔔");
+            pomoMode = pomoMode === "study" ? "break" : "study";
+            pomoSeconds = pomoMode === "study" ? 25 * 60 : 5 * 60;
+            if (currentTab === "timer") renderTab();
+          }
+        }, 1000);
+      }
+      if (currentTab === "timer") renderTab();
+    }
+
+    function resetPomo(mode) {
+      clearInterval(timerInterval);
+      pomoRunning = false;
+      pomoMode = mode;
+      pomoSeconds = mode === "study" ? 25 * 60 : 5 * 60;
+      renderTab();
+    }
+
+    function toggleSW() {
+      stopwatchRunning = !stopwatchRunning;
+      clearInterval(swInterval);
+      if (stopwatchRunning) {
+        swInterval = setInterval(() => {
+          stopwatchSec++;
+          state.studySeconds++;
+          if (state.studySeconds % 15 === 0) saveState();
+          const el = document.getElementById("swDisplay");
+          if (el) el.textContent = formatTime(stopwatchSec);
+        }, 1000);
+      }
+      if (currentTab === "timer") renderTab();
+    }
+
+    function resetSW() {
+      clearInterval(swInterval);
+      stopwatchRunning = false;
+      stopwatchSec = 0;
+      renderTab();
+    }
+
+    /* KHỞI CHẠY ỨNG DỤNG */
+    window.addEventListener("load", () => {
+      updateSidebarStats();
+      renderTab();
+    });
+  </script>
+</body>
+</html>
