@@ -1018,7 +1018,6 @@ function escJs(str) {
                 </div>
               </div>
             </div>
-
             <div class="grid grid-cols-3 gap-2 mb-4">
               <button onclick="setVocabStatus('${w.id}','review')" class="py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs border border-rose-200">😓 Cần ôn lại</button>
               <button onclick="setVocabStatus('${w.id}','learning')" class="py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold text-xs border border-amber-200">🤔 Đang học</button>
@@ -1030,7 +1029,7 @@ function escJs(str) {
               <button onclick="cardIdx=(cardIdx+1)%${words.length};renderTab()" class="flex-1 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">Từ tiếp theo →</button>
             </div>
           </div>
-       ` : vocabMode === "list" ? `
+      ` : vocabMode === "list" ? `
           <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
             <div class="overflow-x-auto">
               <table class="w-full text-sm text-left">
@@ -1054,6 +1053,7 @@ function escJs(str) {
               </table>
             </div>
           </div>
+        ` : renderVocabQuizHtml(words)}
         function renderVocabQuizHtml(words) {
       const target = words[Math.floor(Math.random() * words.length)];
       const others = ALL_WORDS.filter(x => x.id !== target.id).sort(() => 0.5 - Math.random()).slice(0, 3);
