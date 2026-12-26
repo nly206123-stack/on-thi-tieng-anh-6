@@ -160,6 +160,20 @@
   </main>
 
   <script>
+    // Hàm đọc từ vựng / câu tiếng Anh bằng Web Speech API
+      function speakText(text, e) {
+  if (e) e.stopPropagation(); // Tránh bấm loa làm lật nhầm Flashcard
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(String(text));
+  u.lang = 'en-US';
+  u.rate = 0.85;
+  window.speechSynthesis.speak(u);
+}
+
+function escJs(str) {
+  return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
     /* =====================================================================
        DỮ LIỆU ĐỀ CƯƠNG ÔN TẬP CUỐI HỌC KÌ I - TIẾNG ANH 6 (2026-2027)
        ===================================================================== */
@@ -168,13 +182,7 @@
       {
         unit: 1, title: "Unit 1: My New School", desc: "Đồ dùng học tập, môn học và hoạt động ở trường",
         words: [
-          { id: "u1_1", en: "calculator", ipa: "/ˈkælkjuleɪtə(r)/" <audio class="hdn" preload="none" id="audio1" controlsList="nodownload">
-        <div class="hdib" fallback>
-            <p>Your browser doesn't support HTML5 audio</p>
-        </div>
-        <source type="audio/mpeg" src="https://dictionary.cambridge.org/media/english/uk_pron/u/ukc/ukcaj/ukcajun016.mp3"/>
-        <source type="audio/ogg" src="https://dictionary.cambridge.org/media/english/uk_pron_ogg/u/ukc/ukcaj/ukcajun016.ogg"/>
-    </audio>, type: "n", vi: "máy tính bỏ túi", exEn: "I bring my calculator for Maths class.", exVi: "Tớ mang máy tính cho tiết Toán." },
+          { id: "u1_1", en: "calculator", ipa: "/ˈkælkjuleɪtə(r)/", type: "n", vi: "máy tính bỏ túi", exEn: "I bring my calculator for Maths class.", exVi: "Tớ mang máy tính cho tiết Toán." },
           { id: "u1_2", en: "compass", ipa: "/ˈkʌmpəs/", type: "n", vi: "com-pa (hoặc la bàn)", exEn: "Draw a circle with a compass.", exVi: "Hãy vẽ một hình tròn bằng com-pa." },
           { id: "u1_3", en: "pencil sharpener", ipa: "/ˈpensl ʃɑːpnə(r)/", type: "n", vi: "gọt bút chì", exEn: "Can I borrow your pencil sharpener?", exVi: "Tớ mượn cái gọt bút chì của bạn nhé?" },
           { id: "u1_4", en: "rubber", ipa: "/ˈrʌbə(r)/", type: "n", vi: "cục tẩy", exEn: "I use a rubber to erase mistakes.", exVi: "Tớ dùng tẩy để xóa lỗi sai." },
@@ -989,14 +997,20 @@
                 <div class="flip-card-inner shadow-lg rounded-3xl">
                   <div class="flip-card-front bg-white border-2 border-blue-100 p-6 flex flex-col items-center justify-center text-center">
                     <span class="px-3 py-1 rounded-full text-xs font-bold mb-3 ${statusLabels[status].cls}">${statusLabels[status].text}</span>
-                    <div class="text-3xl md:text-4xl font-extrabold text-blue-700 mb-2">${w.en}</div>
+                    <div class="flex items-center justify-center gap-2 mb-2">
+                      <span class="text-3xl md:text-4xl font-extrabold text-blue-700">${w.en}</span>
+                      <button type="button" onclick="speakText('${escJs(w.en)}', event)" class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 hover:bg-indigo-200 flex items-center justify-center text-lg" title="Nghe từ">🔊</button>
+                    </div>
                     <div class="text-slate-500 text-sm font-medium mb-2">${w.ipa} • <span class="italic">(${w.type})</span></div>
                     <p class="text-xs text-slate-400 mt-4">👆 Bấm vào thẻ để xem nghĩa tiếng Việt</p>
                   </div>
                   <div class="flip-card-back bg-gradient-to-br from-blue-600 to-indigo-600 text-white p-6 flex flex-col items-center justify-center text-center">
                     <div class="text-2xl md:text-3xl font-extrabold mb-3">${w.vi}</div>
                     <div class="bg-white/15 rounded-2xl p-3 text-sm w-full">
-                      <p class="font-semibold mb-1">"${w.exEn}"</p>
+                      <div class="flex items-center justify-center gap-2 mb-1">
+                        <p class="font-semibold">"${w.exEn}"</p>
+                        <button type="button" onclick="speakText('${escJs(w.exEn)}', event)" class="px-2 py-0.5 rounded-lg bg-white/25 hover:bg-white/35 text-xs font-bold">🔊</button>
+                      </div>
                       <p class="text-blue-100 text-xs">${w.exVi}</p>
                     </div>
                     <p class="text-xs text-blue-200 mt-4">👆 Bấm để quay lại mặt tiếng Anh</p>
@@ -1016,12 +1030,12 @@
               <button onclick="cardIdx=(cardIdx+1)%${words.length};renderTab()" class="flex-1 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">Từ tiếp theo →</button>
             </div>
           </div>
-        ` : vocabMode === "list" ? `
+       ` : vocabMode === "list" ? `
           <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
             <div class="overflow-x-auto">
               <table class="w-full text-sm text-left">
                 <thead class="bg-slate-50 text-slate-600 text-xs uppercase">
-                  <tr><th class="p-3">Từ tiếng Anh</th><th class="p-3">Phiên âm</th><th class="p-3">Nghĩa tiếng Việt</th><th class="p-3">Trạng thái</th></tr>
+                  <tr><th class="p-3">Từ tiếng Anh</th><th class="p-3">Nghe</th><th class="p-3">Phiên âm</th><th class="p-3">Nghĩa tiếng Việt</th><th class="p-3">Trạng thái</th></tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                   ${words.map(item => {
@@ -1029,6 +1043,7 @@
                     return `
                       <tr class="hover:bg-slate-50">
                         <td class="p-3 font-bold text-blue-700">${item.en} <span class="text-xs font-normal text-slate-400">(${item.type})</span></td>
+                        <td class="p-3"><button type="button" onclick="speakText('${escJs(item.en)}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold">🔊</button></td>
                         <td class="p-3 text-slate-500 text-xs">${item.ipa}</td>
                         <td class="p-3 font-medium text-slate-800">${item.vi}</td>
                         <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${statusLabels[st].cls}">${statusLabels[st].text}</span></td>
@@ -1039,30 +1054,21 @@
               </table>
             </div>
           </div>
-        ` : renderVocabQuizHtml(words)}
-      `;
-    }
-
-    function setVocabStatus(id, status) {
-      state.vocabStatus[id] = status;
-      if (status === "mastered") state.xp += 5;
-      saveState();
-      showToast(status === "mastered" ? "Đã lưu: Đã nhớ từ này! (+5 XP)" : "Đã cập nhật trạng thái từ!", "📚");
-      renderTab();
-    }
-
-    function renderVocabQuizHtml(words) {
+        function renderVocabQuizHtml(words) {
       const target = words[Math.floor(Math.random() * words.length)];
       const others = ALL_WORDS.filter(x => x.id !== target.id).sort(() => 0.5 - Math.random()).slice(0, 3);
       const opts = [target, ...others].sort(() => 0.5 - Math.random());
       return `
         <div class="max-w-xl mx-auto bg-white rounded-3xl p-6 border border-slate-200 shadow-sm text-center">
           <p class="text-xs font-bold text-indigo-600 uppercase mb-2">Chọn nghĩa tiếng Việt đúng</p>
-          <div class="text-3xl font-extrabold text-slate-800 mb-1">${target.en}</div>
+          <div class="flex items-center justify-center gap-2 mb-1">
+            <span class="text-3xl font-extrabold text-slate-800">${target.en}</span>
+            <button type="button" onclick="speakText('${escJs(target.en)}')" class="w-9 h-9 rounded-full bg-indigo-100 text-indigo-700 hover:bg-indigo-200 text-sm">🔊</button>
+          </div>
           <p class="text-sm text-slate-400 mb-5">${target.ipa}</p>
           <div class="grid gap-2.5">
             ${opts.map(o => `
-              <button onclick="checkVocabQuiz('${target.id}','${o.id}','${target.vi.replace(/'/g,"")}')" class="py-3 px-4 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50 font-semibold text-sm text-slate-700 transition">
+              <button onclick="checkVocabQuiz('${target.id}','${o.id}','${escJs(target.vi)}')" class="py-3 px-4 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50 font-semibold text-sm text-slate-700 transition">
                 ${o.vi}
               </button>
             `).join("")}
@@ -1155,7 +1161,10 @@
             <div class="space-y-3">
               ${g.examples.map(ex => `
                 <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-                  <div class="font-bold text-slate-800 text-sm">${ex.en}</div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-slate-800 text-sm">${ex.en}</span>
+                    <button type="button" onclick="speakText('${escJs(ex.en)}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold">🔊 Nghe</button>
+                  </div>
                   <div class="text-slate-600 text-xs mt-0.5">→ ${ex.vi}</div>
                   <div class="text-blue-600 text-xs mt-1 font-medium">Vì sao dùng: ${ex.why}</div>
                 </div>
