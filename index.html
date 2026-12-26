@@ -1054,6 +1054,10 @@ function escJs(str) {
             </div>
           </div>
         ` : renderVocabQuizHtml(words)}
+      `;
+    }
+
+    function renderVocabQuizHtml(words) {
         function renderVocabQuizHtml(words) {
       const target = words[Math.floor(Math.random() * words.length)];
       const others = ALL_WORDS.filter(x => x.id !== target.id).sort(() => 0.5 - Math.random()).slice(0, 3);
